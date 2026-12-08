@@ -1,0 +1,6 @@
+streamlit>=1.40
+numpy
+pillow
+tensorflow
+# Alternatif lebih ringan untuk menjalankan model .tflite: ganti baris tensorflow dengan ai-edge-litert
+# (logic.py otomatis memakainya bila terpasang; tidak semua sistem operasi didukung).

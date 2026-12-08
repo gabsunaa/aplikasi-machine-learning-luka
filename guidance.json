@@ -1,0 +1,224 @@
+{
+  "_meta": {
+    "tervalidasi": false,
+    "catatan": "DRAF AWAL berdasarkan pedoman pertolongan pertama umum. Wajib ditinjau dan disetujui dokter (mis. dr. Ridhoi) sebelum dipakai di luar demo. Setelah disetujui, ubah 'tervalidasi' menjadi true."
+  },
+  "tanda_bahaya": [
+    "Perdarahan deras, atau tidak berhenti setelah ditekan 10 menit?",
+    "Luka sangat dalam atau lebar, ada benda tertancap, atau akibat gigitan hewan?",
+    "Bagian tubuh mati rasa, tidak bisa digerakkan, atau tampak bengkok (dicurigai patah)?",
+    "Luka bakar lebih luas dari telapak tangan korban, di wajah/tangan/kaki/kelamin/sendi, atau akibat listrik atau bahan kimia?",
+    "Kulit mengelupas atau melepuh luas, atau ada luka di mulut/mata/kelamin, yang muncul setelah minum obat baru?",
+    "Korban pingsan, sesak napas, bingung, demam tinggi, atau luka bengkak-merah-bernanah yang makin meluas?"
+  ],
+  "darurat": {
+    "judul": "Segera ke IGD atau hubungi 119 / 112",
+    "pesan": "Jawaban Anda menunjukkan kondisi yang tidak boleh ditunda. Hasil pengenalan foto tidak ditampilkan agar pertolongan medis tidak tertunda.",
+    "langkah_sementara": [
+      "Hubungi 119 (ambulans) atau 112, atau segera bawa korban ke IGD terdekat.",
+      "Jika berdarah, tekan luka dengan kain bersih dan jangan dilepas; tambah lapisan bila rembes.",
+      "Jangan menggerakkan bagian tubuh yang dicurigai patah atau mati rasa.",
+      "Jangan beri makan atau minum sampai dinilai tenaga kesehatan.",
+      "Temani korban dan pantau kesadaran serta napasnya."
+    ]
+  },
+  "umum": {
+    "judul": "Panduan umum perawatan luka",
+    "langkah": [
+      "Cuci tangan dengan sabun atau pakai sarung tangan bersih sebelum menyentuh luka.",
+      "Jika berdarah, tekan dengan kain bersih beberapa menit sampai berhenti.",
+      "Bilas luka dengan air mengalir bersih. Jangan oleskan pasta gigi, mentega, kopi, atau bahan rumah tangga lain.",
+      "Tutup luka dengan kasa atau kain bersih.",
+      "Ganti penutup bila basah atau kotor.",
+      "Jika ragu atau luka memburuk, periksa ke tenaga kesehatan."
+    ],
+    "rujuk": [
+      "Nyeri makin hebat, bengkak, kemerahan menjalar, bernanah, atau berbau",
+      "Demam",
+      "Luka tidak membaik dalam beberapa hari",
+      "Luka kotor dan status vaksin tetanus tidak jelas atau sudah lama"
+    ]
+  },
+  "kelas": {
+    "Abrasions": {
+      "nama": "Lecet (abrasi)",
+      "ringkas": "Kulit ari terkelupas akibat gesekan; biasanya dangkal dengan perdarahan ringan.",
+      "langkah": [
+        "Cuci tangan atau pakai sarung tangan bersih.",
+        "Bilas luka dengan air mengalir bersih sekitar 5 menit; keluarkan kotoran dengan lembut.",
+        "Bersihkan kulit di sekitar luka dengan sabun lembut; jangan menggosok kasar.",
+        "Jika berdarah, tekan dengan kain bersih beberapa menit.",
+        "Tutup dengan kasa atau plester steril; ganti sehari sekali atau bila basah/kotor."
+      ],
+      "rujuk": [
+        "Kotoran atau pasir tidak bisa dibersihkan",
+        "Luka sangat luas",
+        "Tanda infeksi: nyeri makin hebat, bengkak, kemerahan menjalar, bernanah, berbau, atau demam",
+        "Luka kotor dan status vaksin tetanus tidak jelas atau sudah lama (tanyakan kebutuhan suntikan tetanus)"
+      ]
+    },
+    "Bruises": {
+      "nama": "Memar",
+      "ringkas": "Perdarahan di bawah kulit akibat benturan tanpa kulit yang terbuka.",
+      "langkah": [
+        "Istirahatkan bagian tubuh yang memar.",
+        "Kompres dingin (es dibungkus kain, jangan menempel langsung) 10-20 menit, ulangi beberapa kali sehari selama 1-2 hari pertama.",
+        "Tinggikan bagian yang memar bila memungkinkan.",
+        "Jangan memijat atau menekan kuat area memar."
+      ],
+      "rujuk": [
+        "Nyeri hebat atau bagian tubuh sulit digerakkan (kemungkinan patah)",
+        "Bengkak membesar dengan cepat",
+        "Benturan di kepala disertai pusing, muntah, atau mengantuk",
+        "Sering memar tanpa sebab jelas"
+      ]
+    },
+    "Burns": {
+      "nama": "Luka bakar",
+      "ringkas": "Kerusakan kulit akibat panas, cairan panas, api, listrik, atau bahan kimia.",
+      "langkah": [
+        "Jauhkan korban dari sumber panas; lepas perhiasan atau pakaian di sekitar luka yang tidak menempel pada kulit.",
+        "Dinginkan luka dengan air mengalir bersuhu ruang selama sekitar 20 menit (bukan es).",
+        "Jangan memecahkan lepuh. Jangan oleskan pasta gigi, mentega, minyak, atau kecap.",
+        "Tutup longgar dengan kain bersih atau kasa yang tidak lengket.",
+        "Jaga korban tetap hangat bila luka bakar luas, dan periksakan ke tenaga kesehatan."
+      ],
+      "rujuk": [
+        "Luka bakar lebih luas dari telapak tangan korban",
+        "Luka di wajah, tangan, kaki, kelamin, atau sendi",
+        "Lepuh besar atau kulit tampak putih/gosong",
+        "Tanda infeksi: nyeri makin hebat, bengkak, kemerahan menjalar, bernanah, berbau, atau demam"
+      ]
+    },
+    "Cut": {
+      "nama": "Luka sayat",
+      "ringkas": "Luka terbuka bertepi rapi akibat benda tajam.",
+      "langkah": [
+        "Cuci tangan atau pakai sarung tangan bersih.",
+        "Tekan langsung dengan kain bersih dan tinggikan bagian yang terluka; jangan dilepas bila darah rembes, tambah lapisan kain.",
+        "Setelah darah berhenti, bilas dengan air mengalir bersih.",
+        "Tutup dengan kasa atau plester steril; ganti bila basah atau kotor."
+      ],
+      "rujuk": [
+        "Tepi luka menganga atau luka dalam (mungkin perlu dijahit, idealnya segera)",
+        "Luka di wajah atau di atas sendi",
+        "Perdarahan tidak berhenti setelah ditekan 10 menit",
+        "Tanda infeksi: nyeri makin hebat, bengkak, kemerahan menjalar, bernanah, berbau, atau demam",
+        "Luka kotor dan status vaksin tetanus tidak jelas atau sudah lama (tanyakan kebutuhan suntikan tetanus)"
+      ]
+    },
+    "Laceration": {
+      "nama": "Luka robek",
+      "ringkas": "Luka terbuka bertepi tidak rata akibat benturan keras atau tarikan; lebih mudah kotor.",
+      "langkah": [
+        "Cuci tangan atau pakai sarung tangan bersih.",
+        "Tekan langsung dengan kain bersih dan tinggikan bagian yang terluka; jangan dilepas bila darah rembes, tambah lapisan kain.",
+        "Setelah darah berhenti, bilas dengan air mengalir bersih.",
+        "Tutup dengan kasa atau plester steril; ganti bila basah atau kotor."
+      ],
+      "rujuk": [
+        "Tepi luka menganga atau luka dalam (mungkin perlu dijahit, idealnya segera)",
+        "Luka di wajah atau di atas sendi",
+        "Perdarahan tidak berhenti setelah ditekan 10 menit",
+        "Tanda infeksi: nyeri makin hebat, bengkak, kemerahan menjalar, bernanah, berbau, atau demam",
+        "Luka kotor dan status vaksin tetanus tidak jelas atau sudah lama (tanyakan kebutuhan suntikan tetanus)"
+      ]
+    },
+    "Cut+Laceration": {
+      "nama": "Luka sayat atau robek",
+      "ringkas": "Luka terbuka akibat benda tajam atau benturan; tepinya bisa rapi atau tidak rata.",
+      "langkah": [
+        "Cuci tangan atau pakai sarung tangan bersih.",
+        "Tekan langsung dengan kain bersih dan tinggikan bagian yang terluka; jangan dilepas bila darah rembes, tambah lapisan kain.",
+        "Setelah darah berhenti, bilas dengan air mengalir bersih.",
+        "Tutup dengan kasa atau plester steril; ganti bila basah atau kotor."
+      ],
+      "rujuk": [
+        "Tepi luka menganga atau luka dalam (mungkin perlu dijahit, idealnya segera)",
+        "Luka di wajah atau di atas sendi",
+        "Perdarahan tidak berhenti setelah ditekan 10 menit",
+        "Tanda infeksi: nyeri makin hebat, bengkak, kemerahan menjalar, bernanah, berbau, atau demam",
+        "Luka kotor dan status vaksin tetanus tidak jelas atau sudah lama (tanyakan kebutuhan suntikan tetanus)"
+      ]
+    },
+    "Luka kronis": {
+      "nama": "Luka kronis",
+      "ringkas": "Luka yang sulit sembuh (misalnya terkait diabetes, tekanan lama, atau gangguan aliran darah vena). Bukan kasus darurat, tetapi perlu penanganan tenaga kesehatan.",
+      "langkah": [
+        "Cuci tangan atau pakai sarung tangan bersih.",
+        "Bilas lembut dengan air mengalir bersih atau larutan NaCl 0,9%; jangan menggosok.",
+        "Tutup dengan balutan bersih yang tidak lengket.",
+        "Kurangi tekanan pada area luka.",
+        "Jangan mengelupas atau memotong jaringan sendiri.",
+        "Periksakan ke tenaga kesehatan; luka jenis ini tidak boleh dibiarkan sembuh sendiri."
+      ],
+      "rujuk": [
+        "Demam",
+        "Nanah atau bau busuk",
+        "Kemerahan atau bengkak yang meluas",
+        "Jaringan menghitam",
+        "Luka makin besar atau dalam"
+      ]
+    },
+    "Diabetic Wounds": {
+      "nama": "Luka diabetik",
+      "ringkas": "Luka kaki pada penderita diabetes; berisiko infeksi berat walau tampak kecil.",
+      "langkah": [
+        "Cuci tangan atau pakai sarung tangan bersih.",
+        "Bilas lembut dengan air mengalir bersih atau larutan NaCl 0,9%; jangan menggosok.",
+        "Tutup dengan balutan bersih yang tidak lengket.",
+        "Kurangi tekanan pada area luka.",
+        "Jangan mengelupas atau memotong jaringan sendiri.",
+        "Periksakan ke tenaga kesehatan; luka jenis ini tidak boleh dibiarkan sembuh sendiri.",
+        "Periksa kaki setiap hari dan jangan berjalan tanpa alas kaki."
+      ],
+      "rujuk": [
+        "Demam",
+        "Nanah atau bau busuk",
+        "Kemerahan atau bengkak yang meluas",
+        "Jaringan menghitam",
+        "Luka makin besar atau dalam"
+      ]
+    },
+    "Pressure Wounds": {
+      "nama": "Luka tekan",
+      "ringkas": "Luka akibat tekanan lama pada satu area, umumnya pada orang yang berbaring atau duduk lama.",
+      "langkah": [
+        "Cuci tangan atau pakai sarung tangan bersih.",
+        "Bilas lembut dengan air mengalir bersih atau larutan NaCl 0,9%; jangan menggosok.",
+        "Tutup dengan balutan bersih yang tidak lengket.",
+        "Kurangi tekanan pada area luka.",
+        "Jangan mengelupas atau memotong jaringan sendiri.",
+        "Periksakan ke tenaga kesehatan; luka jenis ini tidak boleh dibiarkan sembuh sendiri.",
+        "Ubah posisi tubuh secara teratur (tiap sekitar 2 jam) dan gunakan bantalan penyangga."
+      ],
+      "rujuk": [
+        "Demam",
+        "Nanah atau bau busuk",
+        "Kemerahan atau bengkak yang meluas",
+        "Jaringan menghitam",
+        "Luka makin besar atau dalam"
+      ]
+    },
+    "Venous Wounds": {
+      "nama": "Luka vena",
+      "ringkas": "Luka tungkai akibat gangguan aliran darah vena.",
+      "langkah": [
+        "Cuci tangan atau pakai sarung tangan bersih.",
+        "Bilas lembut dengan air mengalir bersih atau larutan NaCl 0,9%; jangan menggosok.",
+        "Tutup dengan balutan bersih yang tidak lengket.",
+        "Kurangi tekanan pada area luka.",
+        "Jangan mengelupas atau memotong jaringan sendiri.",
+        "Periksakan ke tenaga kesehatan; luka jenis ini tidak boleh dibiarkan sembuh sendiri.",
+        "Tinggikan tungkai saat duduk atau berbaring. Gunakan stoking atau perban kompresi hanya atas anjuran tenaga kesehatan."
+      ],
+      "rujuk": [
+        "Demam",
+        "Nanah atau bau busuk",
+        "Kemerahan atau bengkak yang meluas",
+        "Jaringan menghitam",
+        "Luka makin besar atau dalam"
+      ]
+    }
+  }
+}

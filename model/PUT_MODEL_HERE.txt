@@ -1,0 +1,5 @@
+Salin tiga file hasil Colab ke folder ini:
+  model_luka.tflite
+  labels.json
+  config.json
+Ketiganya harus berasal dari satu kali pelatihan yang sama.
