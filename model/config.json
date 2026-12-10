@@ -1,0 +1,43 @@
+{
+  "model": "mobilenetv3",
+  "kelas": [
+    "Abrasions",
+    "Bruises",
+    "Burns",
+    "Cut+Laceration",
+    "Diabetic Wounds",
+    "Pressure Wounds",
+    "Venous Wounds"
+  ],
+  "ambang_keyakinan": 0.8,
+  "praproses": {
+    "urutan": [
+      "koreksi rotasi EXIF",
+      "konversi RGB",
+      "potong tengah menjadi persegi lalu ubah ke 224x224",
+      "jika resolusi_samakan bukan null: kecilkan ke resolusi_samakan lalu besarkan lagi ke 224"
+    ],
+    "ukuran": 224,
+    "resolusi_samakan": 128,
+    "nilai_piksel": "float32 0-255, tanpa normalisasi manual"
+  },
+  "validasi_silang_macro_f1": {
+    "pembanding": 0.743,
+    "mobilenetv3": 0.766,
+    "efficientnetb0": 0.753
+  },
+  "uji_akhir": {
+    "macro_f1": {
+      "pembanding": 0.806,
+      "mobilenetv3": 0.755,
+      "efficientnetb0": 0.745
+    },
+    "akurasi": {
+      "pembanding": 0.807,
+      "mobilenetv3": 0.75,
+      "efficientnetb0": 0.76
+    }
+  },
+  "seed": 42,
+  "versi_tensorflow": "2.21.0"
+}
