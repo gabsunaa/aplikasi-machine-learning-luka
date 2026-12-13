@@ -1,0 +1,50 @@
+{
+  "model": "efficientnetb0",
+  "kelas": [
+    "Dermatitis (eksim/kontak)",
+    "Folliculitis",
+    "Herpes Zoster",
+    "Impetigo",
+    "Insect Bite",
+    "Pigmented purpuric eruption",
+    "Psoriasis",
+    "Tinea",
+    "Urticaria"
+  ],
+  "ambang_keyakinan": 0.8,
+  "praproses": {
+    "urutan": [
+      "koreksi rotasi EXIF",
+      "konversi RGB",
+      "potong tengah menjadi persegi lalu ubah ke 224x224",
+      "jika resolusi_samakan bukan null: kecilkan ke resolusi_samakan lalu besarkan lagi ke 224"
+    ],
+    "ukuran": 224,
+    "resolusi_samakan": 128,
+    "nilai_piksel": "float32 0-255, tanpa normalisasi manual"
+  },
+  "validasi_silang_macro_f1": {
+    "pembanding": 0.273,
+    "mobilenetv3": 0.242,
+    "efficientnetb0": 0.26
+  },
+  "uji_akhir": {
+    "macro_f1": {
+      "pembanding": 0.259,
+      "mobilenetv3": 0.303,
+      "efficientnetb0": 0.249
+    },
+    "akurasi": {
+      "pembanding": 0.281,
+      "mobilenetv3": 0.296,
+      "efficientnetb0": 0.25
+    }
+  },
+  "modul": "ruam",
+  "top3_uji": {
+    "top1": 0.25,
+    "top3": 0.583
+  },
+  "seed": 42,
+  "versi_tensorflow": "2.21.0"
+}

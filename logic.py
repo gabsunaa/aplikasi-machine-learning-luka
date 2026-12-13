@@ -74,21 +74,21 @@ def preprocess(im: Image.Image, cfg: dict) -> np.ndarray:
 
 
 class Model:
-    def __init__(self, folder):
+    def __init__(self, folder, tflite="model_luka.tflite", labels="labels.json", config="config.json"):
         folder = Path(folder)
-        need = ["model_luka.tflite", "labels.json", "config.json"]
+        need = [tflite, labels, config]
         missing = [n for n in need if not (folder / n).exists()]
         if missing:
             raise FileNotFoundError(", ".join(missing))
-        self.labels = json.loads((folder / "labels.json").read_text(encoding="utf-8"))
-        self.cfg = json.loads((folder / "config.json").read_text(encoding="utf-8"))
+        self.labels = json.loads((folder / labels).read_text(encoding="utf-8"))
+        self.cfg = json.loads((folder / config).read_text(encoding="utf-8"))
         self.threshold = float(self.cfg.get("ambang_keyakinan", 0.7))
-        self.interp = Interpreter(model_path=str(folder / "model_luka.tflite"))
+        self.interp = Interpreter(model_path=str(folder / tflite))
         self.interp.allocate_tensors()
         self._in = self.interp.get_input_details()[0]
         self._out = self.interp.get_output_details()[0]
         if int(self._out["shape"][-1]) != len(self.labels):
-            raise ValueError("Jumlah kelas di model dan labels.json tidak sama. "
+            raise ValueError("Jumlah kelas di model dan labels tidak sama. "
                              "Pastikan ketiga file berasal dari satu kali pelatihan.")
 
     def predict(self, im: Image.Image) -> np.ndarray:
@@ -98,7 +98,7 @@ class Model:
         return self.interp.get_tensor(self._out["index"])[0].astype(np.float64)
 
 
-def decide(probs: np.ndarray, labels: list, threshold: float) -> dict:
+def decide(probs: np.ndarray, labels: list, threshold: float, k: int = 2) -> dict:
     order = np.argsort(probs)[::-1]
-    top = [(labels[i], float(probs[i])) for i in order[:2]]
+    top = [(labels[i], float(probs[i])) for i in order[:k]]
     return {"label": top[0][0], "conf": top[0][1], "top": top, "yakin": top[0][1] >= threshold}

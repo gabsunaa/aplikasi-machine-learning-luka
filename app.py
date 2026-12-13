@@ -5,54 +5,138 @@ import streamlit as st
 
 import flow
 import logic
+import ui
+from flow import MODUL_LUKA, MODUL_RUAM
 
 BASE = Path(__file__).parent
 MODEL_DIR = BASE / "model"
 
-st.set_page_config(page_title="Kenali Luka: Pertolongan Pertama", layout="centered")
+st.set_page_config(
+    page_title="Kenali Luka: Pertolongan Pertama",
+    page_icon="🩺",
+    layout="centered",
+    initial_sidebar_state="collapsed",
+)
+
+ui.inject_styles()
+
+MODUL = {
+    MODUL_LUKA: dict(
+        kicker="Modul Luka Cedera",
+        judul="Kenali Luka & Pertolongan Pertama",
+        deskripsi="Unggah atau ambil foto luka, jawab skrining tanda bahaya, lalu ikuti langkah pertolongan pertama.",
+        berkas=dict(tflite="model_luka.tflite", labels="labels.json", config="config.json"),
+        guidance="guidance.json",
+        unggah="Pilih foto luka (JPG atau PNG)",
+        kamera="Ambil foto luka",
+        tips=[
+            "Dekatkan kamera ke area luka.",
+            "Gunakan cahaya terang dan hindari silau.",
+            "Posisikan luka di tengah gambar.",
+            "Tahan kamera stabil hingga gambar fokus.",
+        ],
+    ),
+    MODUL_RUAM: dict(
+        kicker="Modul Ruam & Kulit",
+        judul="Kenali Ruam & Kapan ke Dokter",
+        deskripsi="Unggah foto kelainan kulit, jawab skrining tanda bahaya, lalu lihat tiga kemungkinan terdekat dan langkah awalnya.",
+        berkas=dict(tflite="model_ruam.tflite", labels="labels_ruam.json", config="config_ruam.json"),
+        guidance="guidance_ruam.json",
+        unggah="Pilih foto ruam (JPG atau PNG)",
+        kamera="Ambil foto ruam",
+        tips=[
+            "Dekatkan kamera ke kelainan kulit.",
+            "Gunakan cahaya alami tanpa lampu kilat.",
+            "Sertakan sedikit kulit sehat di sekitarnya.",
+            "Jangan memakai filter, tahan kamera hingga fokus.",
+        ],
+    ),
+}
 
 
 @st.cache_resource
-def load_model():
-    return logic.Model(MODEL_DIR)
+def load_model(modul: str):
+    return logic.Model(MODEL_DIR, **MODUL[modul]["berkas"])
 
 
 @st.cache_data
-def load_guidance():
-    return json.loads((BASE / "guidance.json").read_text(encoding="utf-8"))
+def load_guidance(nama_berkas: str):
+    return json.loads((BASE / nama_berkas).read_text(encoding="utf-8"))
 
 
-guidance = load_guidance()
+ui.top_bar()
 
-st.title("Kenali Luka: Pertolongan Pertama")
-st.caption("Foto luka, jawab beberapa pertanyaan, lalu ikuti panduan. Foto diproses di memori dan tidak disimpan.")
+modul = st.radio(
+    "Pilih jenis pemeriksaan",
+    [MODUL_LUKA, MODUL_RUAM],
+    horizontal=True,
+    key="modul",
+    label_visibility="collapsed",
+)
+cfg = MODUL[modul]
+
+try:
+    guidance = load_guidance(cfg["guidance"])
+except FileNotFoundError:
+    st.error(f"Berkas panduan `{cfg['guidance']}` tidak ditemukan di folder aplikasi.")
+    st.stop()
+
+tervalidasi = bool(guidance["_meta"].get("tervalidasi", False))
+ui.hero_card(cfg["kicker"], cfg["judul"], cfg["deskripsi"], tervalidasi)
+
+if modul == MODUL_RUAM:
+    st.info("Ini luka akibat cedera (terpotong, lecet, terbakar, memar)? Pilih **Luka cedera** di atas.")
 
 with st.sidebar:
     st.header("Tips foto")
-    st.write("- Dekat dengan luka\n- Tempat terang, tanpa silau\n- Luka di tengah gambar\n- Kamera stabil, tunggu fokus")
+    for tip in cfg["tips"]:
+        st.write("- " + tip)
     st.header("Darurat")
     st.write("Hubungi **119** (ambulans) atau **112**.")
-    if not guidance["_meta"].get("tervalidasi", False):
+    if not tervalidasi:
         st.warning("Versi demo: panduan belum divalidasi dokter.")
 
+with st.expander("Tips foto agar hasil akurat & info darurat"):
+    for tip in cfg["tips"]:
+        st.write("- " + tip)
+    st.caption("Kondisi darurat? Hubungi **119** (ambulans) atau **112**.")
+
 try:
-    model = load_model()
+    model = load_model(modul)
 except FileNotFoundError as e:
     st.error("File model belum lengkap: " + str(e))
-    st.write("Salin `model_luka.tflite`, `labels.json`, dan `config.json` dari hasil Colab ke folder `model/`, "
-             "lalu muat ulang halaman.")
+    b = cfg["berkas"]
+    st.write(
+        f"Salin `{b['tflite']}`, `{b['labels']}`, dan `{b['config']}` dari hasil Colab ke folder `model/`, "
+        "lalu muat ulang halaman."
+    )
     st.stop()
 except Exception as e:
     st.error("Model gagal dimuat: " + str(e))
     st.stop()
 
-mode = st.radio("Sumber foto", ["Unggah foto", "Kamera"], horizontal=True)
-if mode == "Kamera":
-    f = st.camera_input("Ambil foto luka")
-else:
-    f = st.file_uploader("Pilih foto luka (JPG atau PNG)", type=["jpg", "jpeg", "png"])
+step_slot = st.empty()
+
+with st.container(border=True):
+    ui.section_header("1. Foto kondisi kulit/luka", "Foto diproses di memori dan tidak disimpan.")
+    sumber = st.radio(
+        "Sumber foto",
+        ["Unggah foto", "Kamera"],
+        horizontal=True,
+        key="sumber",
+        label_visibility="collapsed",
+    )
+    if sumber == "Kamera":
+        f = st.camera_input(cfg["kamera"], key="foto_kamera")
+    else:
+        f = st.file_uploader(cfg["unggah"], type=["jpg", "jpeg", "png"], key="foto_unggah")
 
 if f is None:
-    st.info("Ambil atau unggah foto untuk memulai.")
+    with step_slot:
+        ui.step_tracker(1)
+    st.info("Ambil atau unggah foto terlebih dahulu untuk melanjutkan ke pertanyaan tanda bahaya.")
 else:
-    flow.render(f.getvalue(), model, guidance)
+    data = f.getvalue()
+    with step_slot:
+        ui.step_tracker(2)
+    flow.render(data, model, guidance, modul, step_slot=step_slot)

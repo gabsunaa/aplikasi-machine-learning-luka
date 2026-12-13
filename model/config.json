@@ -3,13 +3,14 @@
   "kelas": [
     "Abrasions",
     "Bruises",
+    "Bukan_luka",
     "Burns",
     "Cut+Laceration",
     "Diabetic Wounds",
     "Pressure Wounds",
     "Venous Wounds"
   ],
-  "ambang_keyakinan": 0.8,
+  "ambang_keyakinan": 0.9,
   "praproses": {
     "urutan": [
       "koreksi rotasi EXIF",
@@ -22,21 +23,32 @@
     "nilai_piksel": "float32 0-255, tanpa normalisasi manual"
   },
   "validasi_silang_macro_f1": {
-    "pembanding": 0.743,
-    "mobilenetv3": 0.766,
-    "efficientnetb0": 0.753
+    "pembanding": 0.735,
+    "mobilenetv3": 0.719,
+    "efficientnetb0": 0.712
   },
   "uji_akhir": {
     "macro_f1": {
-      "pembanding": 0.806,
-      "mobilenetv3": 0.755,
-      "efficientnetb0": 0.745
+      "pembanding": 0.74,
+      "mobilenetv3": 0.77,
+      "efficientnetb0": 0.761
     },
     "akurasi": {
-      "pembanding": 0.807,
-      "mobilenetv3": 0.75,
-      "efficientnetb0": 0.76
+      "pembanding": 0.776,
+      "mobilenetv3": 0.788,
+      "efficientnetb0": 0.804
     }
+  },
+  "kelas_bukan_luka": "Bukan_luka",
+  "kondisi_tak_terlihat": [
+    "Tinea",
+    "Psoriasis"
+  ],
+  "uji_kondisi_tak_terlihat": {
+    "dikenali_bukan_luka": 0.8,
+    "tidak_yakin_aman": 0.2,
+    "salah_dikira_luka_yakin": 0.0,
+    "n": 80.0
   },
   "seed": 42,
   "versi_tensorflow": "2.21.0"

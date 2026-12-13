@@ -219,6 +219,25 @@
         "Jaringan menghitam",
         "Luka makin besar atau dalam"
       ]
+    },
+    "Bukan_luka": {
+      "nama": "Foto tidak dikenali sebagai luka cedera",
+      "bukan_cedera": true,
+      "ringkas": "Foto ini tampaknya bukan luka akibat cedera (misalnya ruam, bintil, gatal, atau kelainan kulit lain). Aplikasi ini tidak dapat menilai kelainan kulit.",
+      "langkah": [
+        "Jangan menggaruk, memencet, atau memecahkan bintil dan lepuh.",
+        "Jangan oleskan obat, ramuan, atau bahan rumah tangga tanpa anjuran tenaga kesehatan.",
+        "Jaga area tetap bersih dan kering; hindari hal yang diduga memicu (sabun baru, obat baru, makanan baru).",
+        "Jika memang ada luka cedera (terpotong, lecet, terbakar, memar), ulangi foto lebih dekat, terang, dan luka di tengah gambar.",
+        "Bila ragu, periksakan ke puskesmas atau dokter."
+      ],
+      "rujuk": [
+        "Ruam atau bintil menyebar cepat atau disertai demam",
+        "Bibir, wajah, atau kelopak mata membengkak, atau sulit bernapas",
+        "Kulit melepuh luas atau mengelupas, atau ada luka di mulut, mata, atau kelamin",
+        "Nyeri hebat, kemerahan menjalar, bernanah, atau berbau",
+        "Tidak membaik dalam beberapa hari"
+      ]
     }
   }
 }

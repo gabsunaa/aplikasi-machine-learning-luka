@@ -1,6 +1,6 @@
-Salin tiga file hasil Colab ke folder ini:
-  model_luka.tflite
-  labels.json
-  config.json
-Ketiganya harus berasal dari satu kali pelatihan yang sama.
+Salin keenam berkas hasil Colab ke folder ini:
 
+Modul luka : model_luka.tflite, labels.json, config.json
+Modul ruam : model_ruam.tflite, labels_ruam.json, config_ruam.json
+
+Ketiga berkas satu modul harus berasal dari satu kali pelatihan yang sama.

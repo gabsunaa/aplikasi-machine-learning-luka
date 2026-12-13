@@ -1,0 +1,222 @@
+{
+  "_meta": {
+    "tervalidasi": false,
+    "modul": "ruam",
+    "catatan": "DRAF AWAL berdasarkan pedoman umum. Wajib ditinjau dan disetujui dokter (mis. dr. Ridhoi) sebelum dipakai di luar demo. Setelah disetujui, ubah 'tervalidasi' menjadi true. Teks tidak berisi dosis atau resep obat."
+  },
+  "tanda_bahaya": [
+    "Bibir, wajah, kelopak mata, atau lidah membengkak, atau sulit bernapas, mengi, pusing hebat, atau pingsan?",
+    "Kulit melepuh atau mengelupas luas, atau ada luka di mulut, mata, atau kelamin, terutama setelah minum obat baru?",
+    "Demam tinggi dengan ruam yang cepat menyebar, atau korban tampak sangat sakit, lemas, bingung, atau leher kaku?",
+    "Bintik merah-ungu atau kehitaman yang tidak memucat saat ditekan, disertai demam?",
+    "Ruam melepuh yang nyeri di sekitar mata atau dahi, atau mata merah dan nyeri?",
+    "Kemerahan, bengkak, dan hangat yang cepat meluas, bernanah, atau ada garis merah menjalar, disertai demam?"
+  ],
+  "darurat": {
+    "judul": "Segera ke IGD atau hubungi 119 / 112",
+    "pesan": "Jawaban Anda menunjukkan kondisi yang tidak boleh ditunda. Hasil pengenalan foto tidak ditampilkan agar pertolongan medis tidak tertunda.",
+    "langkah_sementara": [
+      "Hubungi 119 (ambulans) atau 112, atau segera bawa korban ke IGD terdekat.",
+      "Jika korban pingsan atau sesak, baringkan, longgarkan pakaian, dan pantau napasnya. Bila korban punya obat darurat alergi yang diresepkan dokter, gunakan sesuai petunjuk di kemasannya.",
+      "Jangan minum atau memakai obat baru berikutnya sebelum ditanyakan ke tenaga kesehatan; bawa kemasan obat atau produk yang diduga pemicu ke IGD.",
+      "Jangan beri makan atau minum bila korban sesak atau tidak sadar.",
+      "Temani korban dan pantau kesadaran serta napasnya."
+    ]
+  },
+  "umum": {
+    "judul": "Panduan umum ruam / kelainan kulit",
+    "langkah": [
+      "Jangan menggaruk, memencet, atau memecahkan bintil dan lepuh. Potong kuku pendek.",
+      "Cuci lembut dengan air bersih dan sabun tanpa pewangi, lalu keringkan dengan menepuk, bukan menggosok.",
+      "Jangan mengoleskan obat, ramuan, atau bahan rumah tangga tanpa anjuran tenaga kesehatan atau apoteker.",
+      "Catat kapan ruam mulai muncul dan kemungkinan pemicunya (obat baru, makanan, sabun, gigitan, kontak dengan tanaman atau bahan kimia).",
+      "Foto ulang bila ruam berubah, dan tunjukkan ke dokter."
+    ],
+    "rujuk": [
+      "Ruam menyebar cepat atau disertai demam",
+      "Nyeri hebat, bernanah, atau berbau",
+      "Mengganggu tidur atau aktivitas",
+      "Tidak membaik dalam 1 sampai 2 minggu atau sering kambuh"
+    ]
+  },
+  "kelas": {
+    "Dermatitis (eksim/kontak)": {
+      "nama": "Dermatitis (eksim atau dermatitis kontak)",
+      "ringkas": "Peradangan kulit yang gatal, merah, kering, kadang bersisik atau melepuh kecil. Bisa karena sifat kulit atau kontak dengan pemicu seperti sabun, logam, bahan kimia, atau tanaman.",
+      "langkah": [
+        "Hindari pemicu yang diduga dan hentikan produk baru yang dipakai di area itu.",
+        "Cuci lembut dengan air bersih dan sabun tanpa pewangi.",
+        "Pakai pelembap tanpa pewangi secara rutin, terutama setelah mandi.",
+        "Kompres dingin yang lembap untuk mengurangi gatal. Jangan menggaruk.",
+        "Obat oles seperti kortikosteroid hanya sesuai anjuran tenaga kesehatan."
+      ],
+      "rujuk": [
+        "Ruam meluas, di wajah atau kelamin",
+        "Berkerak kuning, bernanah, atau nyeri (kemungkinan infeksi), atau demam",
+        "Gatal mengganggu tidur",
+        "Tidak membaik dalam 1 sampai 2 minggu"
+      ]
+    },
+    "Eczema": {
+      "nama": "Eksim (dermatitis atopik)",
+      "ringkas": "Kulit kering, gatal, merah, dan sering kambuh, terutama di lipatan siku, lutut, dan wajah.",
+      "langkah": [
+        "Pakai pelembap tanpa pewangi secara rutin, terutama setelah mandi.",
+        "Mandi singkat dengan air suam-suam kuku, bukan air panas.",
+        "Hindari pemicu (sabun keras, pakaian kasar, keringat, debu).",
+        "Jangan menggaruk. Potong kuku pendek.",
+        "Obat oles hanya sesuai anjuran tenaga kesehatan."
+      ],
+      "rujuk": [
+        "Meluas atau berkerak kuning dan bernanah",
+        "Demam",
+        "Gatal mengganggu tidur",
+        "Tidak membaik dalam 1 sampai 2 minggu"
+      ]
+    },
+    "Allergic Contact Dermatitis": {
+      "nama": "Dermatitis kontak alergi",
+      "ringkas": "Ruam merah, gatal, kadang melepuh kecil di area yang bersentuhan dengan zat pemicu (logam, kosmetik, sabun, tanaman, karet).",
+      "langkah": [
+        "Hindari kontak lagi dengan zat yang diduga memicu.",
+        "Cuci area itu dengan air mengalir dan sabun lembut.",
+        "Kompres dingin yang lembap untuk mengurangi gatal. Jangan menggaruk atau memecahkan lepuh.",
+        "Pakai pelembap tanpa pewangi.",
+        "Obat oles hanya sesuai anjuran tenaga kesehatan."
+      ],
+      "rujuk": [
+        "Ruam di wajah, kelopak mata, atau kelamin",
+        "Meluas cepat, bernanah, atau demam",
+        "Tidak membaik dalam beberapa hari setelah menghindari pemicu"
+      ]
+    },
+    "Folliculitis": {
+      "nama": "Radang folikel rambut (folikulitis)",
+      "ringkas": "Bintik merah kecil atau bernanah di sekitar rambut, sering karena gesekan, mencukur, keringat, atau kuman.",
+      "langkah": [
+        "Cuci dengan sabun lembut dan keringkan.",
+        "Kompres hangat bersih 10 sampai 15 menit, beberapa kali sehari.",
+        "Jangan memencet atau mencukur area itu dulu.",
+        "Pakai pakaian longgar dan jangan berbagi handuk atau pisau cukur."
+      ],
+      "rujuk": [
+        "Benjolan besar, nyeri, atau bernanah",
+        "Demam atau kemerahan meluas",
+        "Di wajah sekitar hidung dan mata",
+        "Sering berulang, atau penderita diabetes"
+      ]
+    },
+    "Herpes Zoster": {
+      "nama": "Herpes zoster (cacar ular)",
+      "ringkas": "Ruam melepuh yang nyeri atau terasa terbakar, biasanya di satu sisi tubuh mengikuti jalur saraf. Disebabkan virus cacar air yang aktif kembali.",
+      "langkah": [
+        "Periksakan ke dokter secepatnya. Obat antivirus paling efektif bila dimulai dalam sekitar 3 hari sejak ruam muncul.",
+        "Jangan memecahkan lepuh. Tutup longgar dengan kasa bersih yang tidak lengket.",
+        "Cuci tangan setelah menyentuh area itu.",
+        "Hindari kontak dengan ibu hamil, bayi, dan orang berdaya tahan tubuh rendah atau yang belum pernah cacar air, sampai lepuh mengering.",
+        "Kompres dingin yang bersih dapat membantu mengurangi nyeri."
+      ],
+      "rujuk": [
+        "Ruam di sekitar mata, dahi, atau hidung (dapat mengancam penglihatan)",
+        "Usia lanjut atau daya tahan tubuh rendah",
+        "Nyeri hebat atau ruam meluas ke beberapa area",
+        "Tanda infeksi: nanah, bengkak, demam"
+      ]
+    },
+    "Impetigo": {
+      "nama": "Impetigo",
+      "ringkas": "Infeksi kulit bakteri yang menular, sering berupa luka basah berkerak kuning keemasan, terutama di sekitar mulut dan hidung atau pada anak.",
+      "langkah": [
+        "Periksakan ke dokter karena biasanya perlu obat antibiotik.",
+        "Cuci lembut dengan air bersih dan sabun. Jangan mengorek kerak.",
+        "Tutup area itu bila memungkinkan dan cuci tangan setelah menyentuhnya.",
+        "Jangan berbagi handuk, pakaian, atau mainan. Anak sebaiknya tidak ke sekolah sampai diperiksa."
+      ],
+      "rujuk": [
+        "Demam atau meluas cepat",
+        "Nyeri hebat, atau pada bayi",
+        "Urine gelap atau bengkak di wajah atau kaki",
+        "Tidak membaik dalam 2 sampai 3 hari setelah diobati"
+      ]
+    },
+    "Insect Bite": {
+      "nama": "Gigitan atau sengatan serangga",
+      "ringkas": "Benjolan merah yang gatal atau perih setelah gigitan atau sengatan serangga.",
+      "langkah": [
+        "Cuci dengan sabun dan air mengalir.",
+        "Kompres dingin sekitar 10 menit untuk mengurangi bengkak dan gatal.",
+        "Jangan menggaruk. Bila sengat tertinggal, angkat dengan menggeser ke samping, bukan dipencet.",
+        "Pantau selama 24 jam."
+      ],
+      "rujuk": [
+        "Bengkak atau kemerahan meluas, nyeri makin hebat, bernanah, atau garis merah menjalar",
+        "Demam",
+        "Gejala alergi seperti bibir atau wajah bengkak atau sesak napas (darurat)"
+      ]
+    },
+    "Pigmented purpuric eruption": {
+      "nama": "Bercak perdarahan kecil di kulit (purpura berpigmen)",
+      "ringkas": "Bintik atau bercak merah kecokelatan hingga keunguan akibat perdarahan kecil di kulit, sering di tungkai bawah, biasanya tidak nyeri atau gatal. Perlu dipastikan penyebabnya.",
+      "langkah": [
+        "Periksakan ke dokter untuk memastikan penyebabnya, karena tampilannya mirip kelainan lain yang perlu penanganan.",
+        "Jangan menggosok atau menggaruk area itu.",
+        "Catat obat atau suplemen yang baru dipakai.",
+        "Istirahatkan dan tinggikan tungkai bila terasa berat."
+      ],
+      "rujuk": [
+        "Bintik tidak memucat saat ditekan disertai demam",
+        "Nyeri sendi, nyeri perut, mimisan, atau gusi berdarah",
+        "Meluas dengan cepat",
+        "Tidak membaik dalam beberapa minggu"
+      ]
+    },
+    "Psoriasis": {
+      "nama": "Psoriasis",
+      "ringkas": "Penyakit kulit kronis dengan bercak merah menebal dan bersisik keperakan, sering di siku, lutut, dan kulit kepala.",
+      "langkah": [
+        "Pakai pelembap tanpa pewangi secara rutin.",
+        "Jangan menggaruk atau mengelupas sisik.",
+        "Hindari pemicu yang diketahui (stres, cedera kulit, infeksi, merokok).",
+        "Periksakan ke dokter untuk penanganan jangka panjang."
+      ],
+      "rujuk": [
+        "Meluas atau bernanah",
+        "Nyeri atau bengkak pada sendi",
+        "Kuku berubah",
+        "Mengganggu aktivitas sehari-hari"
+      ]
+    },
+    "Tinea": {
+      "nama": "Infeksi jamur kulit (tinea atau kurap)",
+      "ringkas": "Bercak melingkar bersisik dengan tepi lebih merah dan gatal, disebabkan jamur.",
+      "langkah": [
+        "Jaga area tetap bersih dan kering. Ganti pakaian dan handuk bersih.",
+        "Jangan berbagi handuk, pakaian, atau sisir.",
+        "Jangan mengoleskan obat steroid pada bercak sebelum diperiksa karena dapat menyamarkan atau memperburuknya.",
+        "Obat antijamur oles dipakai sesuai anjuran tenaga kesehatan atau apoteker."
+      ],
+      "rujuk": [
+        "Di kulit kepala atau kuku, atau meluas",
+        "Tidak membaik dalam 2 minggu",
+        "Bernanah atau nyeri",
+        "Penderita diabetes atau daya tahan tubuh rendah"
+      ]
+    },
+    "Urticaria": {
+      "nama": "Biduran (urtikaria)",
+      "ringkas": "Bentol merah atau pucat yang gatal, muncul dan hilang dalam hitungan jam. Bisa karena alergi, infeksi, atau obat.",
+      "langkah": [
+        "Hindari pemicu yang diduga (makanan atau obat baru).",
+        "Kompres dingin dan pakai pakaian longgar. Jangan menggaruk.",
+        "Catat apa yang dimakan atau dipakai sebelum bentol muncul.",
+        "Obat antihistamin hanya sesuai anjuran tenaga kesehatan atau apoteker."
+      ],
+      "rujuk": [
+        "Bibir, wajah, atau lidah membengkak atau sesak napas (DARURAT, ke IGD)",
+        "Bentol berulang lebih dari 6 minggu",
+        "Disertai demam atau nyeri sendi",
+        "Bentol meninggalkan bekas memar dan bertahan lebih dari sehari"
+      ]
+    }
+  }
+}
