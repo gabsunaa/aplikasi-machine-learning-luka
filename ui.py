@@ -44,12 +44,12 @@ header[data-testid="stHeader"] {
 
 .block-container {
     max-width: 480px !important;
-    padding: 0.75rem 1rem 3.5rem 1rem !important;
+    padding: 2.2rem 1rem 3.5rem 1rem !important;
 }
 
 @media (max-width: 520px) {
     .block-container {
-        padding: 0.5rem 0.85rem 3rem 0.85rem !important;
+        padding: 2.1rem 0.85rem 3rem 0.85rem !important;
     }
 }
 
@@ -192,34 +192,42 @@ div[data-testid="stRadio"] div[role="radiogroup"] {
     box-shadow: 0 4px 14px rgba(15, 76, 82, 0.05);
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: nowrap !important;
     gap: 4px !important;
     width: 100%;
 }
-div[data-testid="stRadio"] div[role="radiogroup"] > label {
-    flex: 1;
-    justify-content: center;
+div[data-testid="stRadio"] label[data-baseweb="radio"] {
+    flex: 1 !important;
+    justify-content: center !important;
+    align-items: center !important;
     margin: 0 !important;
-    padding: 0.52rem 0.65rem !important;
+    padding: 0.52rem 0.55rem !important;
     border-radius: 999px !important;
     cursor: pointer;
     transition: all 0.18s ease;
-    background: transparent;
+    background: transparent !important;
 }
-div[data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child {
+div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {
     display: none !important;
 }
-div[data-testid="stRadio"] div[role="radiogroup"] > label p {
-    font-size: 0.84rem !important;
+div[data-testid="stRadio"] label[data-baseweb="radio"] > div:last-child {
+    padding-left: 0 !important;
+    width: 100%;
+    text-align: center;
+}
+div[data-testid="stRadio"] label[data-baseweb="radio"] p {
+    font-size: 0.82rem !important;
     font-weight: 700 !important;
     color: var(--muted) !important;
     margin: 0 !important;
     text-align: center;
 }
-div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
+div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
     background: linear-gradient(135deg, #17B2AF 0%, #0E8F8C 100%) !important;
-    box-shadow: 0 4px 12px rgba(20, 163, 160, 0.28);
+    box-shadow: 0 4px 12px rgba(20, 163, 160, 0.28) !important;
 }
-div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) p {
+div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p,
+div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) span {
     color: #FFFFFF !important;
 }
 
@@ -712,7 +720,7 @@ def hero_card(kicker: str, title: str, desc: str, tervalidasi: bool):
         <div class="hero-card">
             <div class="hero-copy">
                 <div class="hero-kicker">{html.escape(kicker)}</div>
-                <h1 class="hero-title">{html.escape(title)}</h1>
+                <div class="hero-title">{html.escape(title)}</div>
                 <p class="hero-desc">{html.escape(desc)}</p>
                 {demo_html}
             </div>
@@ -741,7 +749,7 @@ def step_tracker(active_step: int):
 def section_header(title: str, subtitle: str = ""):
     sub_html = f'<p class="card-sub">{html.escape(subtitle)}</p>' if subtitle else ""
     st.markdown(
-        f'<div class="card-title-row"><h3 class="card-title">{html.escape(title)}</h3></div>{sub_html}',
+        f'<div class="card-title-row"><div class="card-title">{html.escape(title)}</div></div>{sub_html}',
         unsafe_allow_html=True,
     )
 
@@ -821,7 +829,7 @@ def guidance_card(ringkas: str, judul_langkah: str, langkah: list):
     st.markdown(
         f"""
         <div class="soft-card">
-            <h3 class="card-title" style="margin-bottom:0.35rem;">{html.escape(judul_langkah)}</h3>
+            <div class="card-title" style="margin-bottom:0.35rem;">{html.escape(judul_langkah)}</div>
             {ringkas_html}
             {rows}
         </div>
