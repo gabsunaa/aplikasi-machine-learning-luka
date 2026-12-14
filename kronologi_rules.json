@@ -1,0 +1,1619 @@
+{
+ "_meta": {
+  "tervalidasi": false,
+  "catatan": "DRAF bobot kronologi berdasarkan dokumen uraian dr. Ridhoi. Bobot adalah pendapat ahli yang belum dilatih/diuji; wajib ditinjau dokter. Ubah lewat build_rules.py atau langsung di berkas ini."
+ },
+ "negasi": [
+  "tidak",
+  "tak",
+  "bukan",
+  "tanpa",
+  "belum",
+  "gak",
+  "ga",
+  "nggak",
+  "enggak",
+  "ndak"
+ ],
+ "gabungan": {
+  "batas_konflik": 0.1,
+  "pengali_maks": 12.0,
+  "pengali_min": 0.08
+ },
+ "darurat": [
+  {
+   "id": "g_napas",
+   "kata_kunci": [
+    "sesak",
+    "sulit bernapas",
+    "sulit napas",
+    "susah napas",
+    "napas berat",
+    "mengi",
+    "tidak bisa bernapas",
+    "napas pendek",
+    "tercekik"
+   ],
+   "pesan": "Kronologi menyebut sesak atau sulit bernapas."
+  },
+  {
+   "id": "g_bengkak_saluran",
+   "kata_kunci": [
+    "bibir bengkak",
+    "lidah bengkak",
+    "tenggorokan bengkak",
+    "tenggorokan terasa menutup",
+    "suara serak mendadak",
+    "bengkak di wajah",
+    "kelopak mata bengkak",
+    "bibir membengkak",
+    "lidah membengkak"
+   ],
+   "pesan": "Pembengkakan bibir, lidah, atau tenggorokan bisa menutup jalan napas (alergi berat)."
+  },
+  {
+   "id": "g_kesadaran",
+   "kata_kunci": [
+    "pingsan",
+    "tidak sadar",
+    "tak sadarkan diri",
+    "kejang",
+    "tidak responsif",
+    "tidak bangun",
+    "kesadaran menurun"
+   ],
+   "pesan": "Kronologi menyebut pingsan, kejang, atau penurunan kesadaran."
+  },
+  {
+   "id": "g_darah",
+   "kata_kunci": [
+    "darah tidak berhenti",
+    "darah tak berhenti",
+    "pendarahan hebat",
+    "perdarahan hebat",
+    "darah mengucur",
+    "darah menyembur",
+    "darah deras",
+    "darah terus keluar",
+    "darah muncrat"
+   ],
+   "pesan": "Kronologi menyebut perdarahan yang tidak berhenti."
+  },
+  {
+   "id": "g_ular",
+   "kata_kunci": [
+    "digigit ular",
+    "gigitan ular",
+    "dipatuk ular",
+    "patukan ular"
+   ],
+   "pesan": "Gigitan ular perlu penanganan segera di IGD."
+  },
+  {
+   "id": "g_asap",
+   "kata_kunci": [
+    "terhirup asap",
+    "menghirup asap",
+    "keracunan gas",
+    "terhirup gas"
+   ],
+   "pesan": "Menghirup asap atau gas berbahaya perlu penilaian segera di IGD."
+  }
+ ],
+ "luka": {
+  "kelompok": [
+   {
+    "id": "mekanisme",
+    "judul": "Bagaimana kejadiannya?",
+    "tipe": "multi",
+    "fakta": [
+     "mek_gesek",
+     "mek_tajam",
+     "mek_tumpul",
+     "mek_panas",
+     "mek_kimia_listrik",
+     "mek_perlahan",
+     "mek_gigitan_hewan",
+     "bekas_operasi",
+     "luka_kotor"
+    ]
+   },
+   {
+    "id": "lokasi",
+    "judul": "Di bagian tubuh mana?",
+    "tipe": "multi",
+    "fakta": [
+     "lok_telapak_kaki",
+     "lok_mata_kaki",
+     "lok_tonjolan_tulang",
+     "lok_wajah_kepala",
+     "lok_tangan_sendi",
+     "lok_genital"
+    ]
+   },
+   {
+    "id": "gejala",
+    "judul": "Kondisi lukanya",
+    "tipe": "multi",
+    "fakta": [
+     "gej_lepuh",
+     "gej_tidak_nyeri",
+     "gej_nyeri_hebat",
+     "gej_nanah_bau",
+     "gej_demam",
+     "gej_bengkak_biru",
+     "gej_kulit_menghitam"
+    ]
+   },
+   {
+    "id": "penyerta",
+    "judul": "Kondisi penyerta",
+    "tipe": "multi",
+    "fakta": [
+     "diabetes",
+     "tirah_baring",
+     "varises",
+     "pengencer_darah"
+    ]
+   },
+   {
+    "id": "lama",
+    "judul": "Sudah berapa lama?",
+    "tipe": "single",
+    "fakta": [
+     "lama_baru",
+     "lama_hari",
+     "lama_minggu",
+     "lama_bulan"
+    ]
+   }
+  ],
+  "fakta": {
+   "mek_gesek": {
+    "label": "Terjatuh / tergores / terseret permukaan kasar",
+    "kata_kunci": [
+     "jatuh",
+     "terjatuh",
+     "*gesek*",
+     "tergores",
+     "terseret",
+     "lecet",
+     "kesrempet",
+     "terpeleset",
+     "*seret*",
+     "kulit terkelupas"
+    ],
+    "bukti": {
+     "Abrasions": 4,
+     "Cut+Laceration": 1.5,
+     "Bruises": 1.5,
+     "Burns": 0.3,
+     "Diabetic Wounds": 0.5,
+     "Pressure Wounds": 0.5,
+     "Venous Wounds": 0.5
+    }
+   },
+   "mek_tajam": {
+    "label": "Terkena benda tajam (pisau, pecahan kaca, gunting, silet)",
+    "kata_kunci": [
+     "pisau",
+     "silet",
+     "gunting",
+     "pecahan kaca",
+     "beling",
+     "*sayat*",
+     "terpotong",
+     "teriris",
+     "cutter",
+     "parang",
+     "golok",
+     "kaca pecah"
+    ],
+    "bukti": {
+     "Cut+Laceration": 4,
+     "Abrasions": 0.8,
+     "Bruises": 0.3,
+     "Burns": 0.2,
+     "Diabetic Wounds": 0.4,
+     "Pressure Wounds": 0.4,
+     "Venous Wounds": 0.4
+    }
+   },
+   "mek_tumpul": {
+    "label": "Terbentur / terjepit / dipukul benda tumpul",
+    "kata_kunci": [
+     "terbentur",
+     "benturan",
+     "dipukul",
+     "terjepit",
+     "tertimpa",
+     "kejedot",
+     "kepentok",
+     "terhantam",
+     "ditabrak",
+     "jepit pintu"
+    ],
+    "bukti": {
+     "Bruises": 4,
+     "Cut+Laceration": 2,
+     "Abrasions": 1,
+     "Burns": 0.2,
+     "Diabetic Wounds": 0.4,
+     "Pressure Wounds": 0.4,
+     "Venous Wounds": 0.4
+    }
+   },
+   "mek_panas": {
+    "label": "Terkena panas (air panas, api, minyak panas, knalpot, setrika)",
+    "kata_kunci": [
+     "air panas",
+     "*siram*",
+     "minyak panas",
+     "api",
+     "terbakar",
+     "kompor",
+     "knalpot",
+     "setrika",
+     "uap panas",
+     "air mendidih",
+     "melepuh karena panas",
+     "kena panas"
+    ],
+    "bukti": {
+     "Burns": 6,
+     "Abrasions": 0.3,
+     "Bruises": 0.3,
+     "Cut+Laceration": 0.3,
+     "Diabetic Wounds": 0.3,
+     "Pressure Wounds": 0.3,
+     "Venous Wounds": 0.3
+    }
+   },
+   "mek_kimia_listrik": {
+    "label": "Terkena bahan kimia atau listrik",
+    "kata_kunci": [
+     "bahan kimia",
+     "*asam keras*",
+     "air keras",
+     "soda api",
+     "pemutih",
+     "tersengat listrik",
+     "kesetrum",
+     "strum listrik",
+     "arus listrik"
+    ],
+    "bukti": {
+     "Burns": 5,
+     "Abrasions": 0.3,
+     "Bruises": 0.3,
+     "Cut+Laceration": 0.3
+    }
+   },
+   "mek_perlahan": {
+    "label": "Muncul perlahan, tanpa kecelakaan yang jelas",
+    "kata_kunci": [
+     "muncul sendiri",
+     "tiba tiba ada luka",
+     "lama kelamaan",
+     "perlahan",
+     "tidak tahu penyebab",
+     "tak tahu penyebab",
+     "tanpa sebab",
+     "tidak sembuh sembuh",
+     "borok"
+    ],
+    "bukti": {
+     "Diabetic Wounds": 2,
+     "Pressure Wounds": 2,
+     "Venous Wounds": 2.5,
+     "Abrasions": 0.3,
+     "Bruises": 0.3,
+     "Burns": 0.3,
+     "Cut+Laceration": 0.3
+    }
+   },
+   "mek_gigitan_hewan": {
+    "label": "Gigitan atau cakaran hewan",
+    "kata_kunci": [
+     "digigit anjing",
+     "digigit kucing",
+     "gigitan anjing",
+     "gigitan kucing",
+     "cakaran kucing",
+     "dicakar",
+     "digigit monyet",
+     "gigitan hewan",
+     "digigit tikus"
+    ],
+    "bukti": {
+     "Cut+Laceration": 2,
+     "Abrasions": 1
+    }
+   },
+   "bekas_operasi": {
+    "label": "Luka bekas operasi atau jahitan",
+    "kata_kunci": [
+     "bekas operasi",
+     "luka operasi",
+     "bekas jahitan",
+     "jahitan terbuka",
+     "habis operasi",
+     "pasca operasi",
+     "sesudah operasi"
+    ],
+    "bukti": {}
+   },
+   "luka_kotor": {
+    "label": "Luka kotor (tanah, karat, kotoran) atau tertusuk benda berkarat",
+    "kata_kunci": [
+     "tanah",
+     "berkarat",
+     "karat",
+     "paku",
+     "kotor",
+     "lumpur",
+     "got",
+     "tertusuk"
+    ],
+    "bukti": {}
+   },
+   "diabetes": {
+    "label": "Punya diabetes (kencing manis / gula darah tinggi)",
+    "kata_kunci": [
+     "diabetes",
+     "kencing manis",
+     "gula darah tinggi",
+     "dm tipe",
+     "penderita dm",
+     "kadar gula tinggi",
+     "sakit gula"
+    ],
+    "bukti": {
+     "Diabetic Wounds": 5,
+     "Venous Wounds": 1.5,
+     "Pressure Wounds": 1.5,
+     "Abrasions": 0.7,
+     "Bruises": 0.7,
+     "Burns": 0.7
+    }
+   },
+   "tirah_baring": {
+    "label": "Berbaring lama / lumpuh / duduk kursi roda",
+    "kata_kunci": [
+     "tirah baring",
+     "berbaring lama",
+     "lumpuh",
+     "kursi roda",
+     "bedrest",
+     "stroke",
+     "tidak bisa bergerak",
+     "terbaring",
+     "sakit lama di tempat tidur",
+     "dirawat lama"
+    ],
+    "bukti": {
+     "Pressure Wounds": 6,
+     "Diabetic Wounds": 1.2,
+     "Abrasions": 0.4,
+     "Bruises": 0.4,
+     "Cut+Laceration": 0.4,
+     "Burns": 0.4
+    }
+   },
+   "varises": {
+    "label": "Varises, kaki bengkak menahun, atau sering berdiri lama",
+    "kata_kunci": [
+     "varises",
+     "kaki bengkak",
+     "pembuluh balik",
+     "berdiri lama",
+     "bengkak kaki",
+     "insufisiensi vena"
+    ],
+    "bukti": {
+     "Venous Wounds": 5,
+     "Abrasions": 0.6,
+     "Bruises": 0.6,
+     "Cut+Laceration": 0.6,
+     "Burns": 0.6
+    }
+   },
+   "pengencer_darah": {
+    "label": "Minum obat pengencer darah",
+    "kata_kunci": [
+     "pengencer darah",
+     "warfarin",
+     "aspirin",
+     "clopidogrel",
+     "obat jantung pengencer",
+     "obat pengencer"
+    ],
+    "bukti": {
+     "Bruises": 3
+    }
+   },
+   "lok_telapak_kaki": {
+    "label": "Di telapak kaki / sela jari kaki",
+    "kata_kunci": [
+     "telapak kaki",
+     "sela jari kaki",
+     "jari kaki",
+     "ujung kaki",
+     "tumit",
+     "bagian bawah kaki"
+    ],
+    "bukti": {
+     "Diabetic Wounds": 4,
+     "Pressure Wounds": 1.5,
+     "Abrasions": 0.8,
+     "Bruises": 0.8,
+     "Cut+Laceration": 0.8
+    }
+   },
+   "lok_mata_kaki": {
+    "label": "Di mata kaki / betis bagian bawah",
+    "kata_kunci": [
+     "mata kaki",
+     "pergelangan kaki",
+     "betis bawah",
+     "sekitar mata kaki",
+     "tulang kering bawah"
+    ],
+    "bukti": {
+     "Venous Wounds": 3.5,
+     "Diabetic Wounds": 1.5
+    }
+   },
+   "lok_tonjolan_tulang": {
+    "label": "Di bokong, tulang ekor, pinggul, atau tumit (area tertekan)",
+    "kata_kunci": [
+     "bokong",
+     "tulang ekor",
+     "pantat",
+     "pinggul",
+     "punggung bawah",
+     "sakrum",
+     "tulang belakang",
+     "area tertekan"
+    ],
+    "bukti": {
+     "Pressure Wounds": 5,
+     "Abrasions": 0.6,
+     "Bruises": 0.6,
+     "Cut+Laceration": 0.6,
+     "Burns": 0.6
+    }
+   },
+   "lok_wajah_kepala": {
+    "label": "Di wajah atau kepala",
+    "kata_kunci": [
+     "wajah",
+     "muka",
+     "kepala",
+     "dahi",
+     "pipi",
+     "kelopak mata",
+     "bibir",
+     "hidung"
+    ],
+    "bukti": {}
+   },
+   "lok_tangan_sendi": {
+    "label": "Di tangan, jari, atau dekat sendi",
+    "kata_kunci": [
+     "tangan",
+     "jari tangan",
+     "telapak tangan",
+     "sendi",
+     "siku",
+     "lutut",
+     "pergelangan tangan"
+    ],
+    "bukti": {}
+   },
+   "lok_genital": {
+    "label": "Di area kelamin atau selangkangan",
+    "kata_kunci": [
+     "kelamin",
+     "alat kelamin",
+     "selangkangan",
+     "genital",
+     "anus"
+    ],
+    "bukti": {}
+   },
+   "gej_lepuh": {
+    "label": "Ada lepuh berisi cairan",
+    "kata_kunci": [
+     "lepuh",
+     "melepuh",
+     "bula",
+     "gelembung berisi air",
+     "gelembung air"
+    ],
+    "bukti": {
+     "Burns": 4,
+     "Abrasions": 0.6,
+     "Cut+Laceration": 0.6
+    }
+   },
+   "gej_tidak_nyeri": {
+    "label": "Luka tidak terasa nyeri / mati rasa",
+    "kata_kunci": [
+     "tidak terasa nyeri",
+     "tidak nyeri",
+     "tidak sakit",
+     "mati rasa",
+     "kebas",
+     "baal",
+     "tidak terasa sakit",
+     "kesemutan"
+    ],
+    "bukti": {
+     "Diabetic Wounds": 3,
+     "Pressure Wounds": 1.5,
+     "Burns": 1.2
+    }
+   },
+   "gej_nyeri_hebat": {
+    "label": "Nyeri sangat hebat",
+    "kata_kunci": [
+     "nyeri hebat",
+     "sangat nyeri",
+     "sakit sekali",
+     "sakit banget",
+     "nyeri sekali",
+     "nyerinya parah",
+     "nyeri berat"
+    ],
+    "bukti": {}
+   },
+   "gej_nanah_bau": {
+    "label": "Keluar nanah atau berbau tidak sedap",
+    "kata_kunci": [
+     "nanah",
+     "berbau",
+     "bau busuk",
+     "bau tidak sedap",
+     "bernanah",
+     "cairan kuning kehijauan",
+     "cairan kuning"
+    ],
+    "bukti": {
+     "Diabetic Wounds": 1.5,
+     "Pressure Wounds": 1.5,
+     "Venous Wounds": 1.5
+    }
+   },
+   "gej_demam": {
+    "label": "Demam atau menggigil",
+    "kata_kunci": [
+     "demam",
+     "panas badan",
+     "meriang",
+     "menggigil",
+     "badan panas",
+     "suhu tinggi"
+    ],
+    "bukti": {}
+   },
+   "gej_bengkak_biru": {
+    "label": "Bengkak dan lebam kebiruan",
+    "kata_kunci": [
+     "bengkak",
+     "lebam",
+     "memar",
+     "biru",
+     "kebiruan",
+     "kebiru biruan",
+     "ungu"
+    ],
+    "bukti": {
+     "Bruises": 5,
+     "Abrasions": 0.7,
+     "Burns": 0.7
+    }
+   },
+   "gej_kulit_menghitam": {
+    "label": "Kulit sekitar luka menghitam, mengeras, atau cokelat keabuan",
+    "kata_kunci": [
+     "menghitam",
+     "kulit gelap",
+     "kulit mengeras",
+     "kecokelatan",
+     "cokelat keabuan",
+     "hiperpigmentasi",
+     "bekas kehitaman"
+    ],
+    "bukti": {
+     "Venous Wounds": 3,
+     "Diabetic Wounds": 1.5
+    }
+   },
+   "gej_tulang_terlihat": {
+    "label": "Luka sangat dalam sampai tulang, otot, atau tendon terlihat",
+    "kata_kunci": [
+     "tulang terlihat",
+     "tulang kelihatan",
+     "otot terlihat",
+     "tendon terlihat",
+     "luka dalam sekali",
+     "dagingnya terlihat",
+     "daging terlihat",
+     "luka menganga lebar"
+    ],
+    "bukti": {}
+   },
+   "lama_baru": {
+    "label": "Baru terjadi (hari ini / kemarin)",
+    "kata_kunci": [
+     "baru saja",
+     "barusan",
+     "tadi",
+     "hari ini",
+     "kemarin",
+     "semalam",
+     "tadi pagi",
+     "tadi malam",
+     "beberapa jam"
+    ],
+    "bukti": {
+     "Abrasions": 1.5,
+     "Bruises": 1.5,
+     "Burns": 1.5,
+     "Cut+Laceration": 1.5,
+     "Diabetic Wounds": 0.5,
+     "Pressure Wounds": 0.5,
+     "Venous Wounds": 0.5
+    }
+   },
+   "lama_hari": {
+    "label": "Beberapa hari",
+    "kata_kunci": [
+     "beberapa hari",
+     "tiga hari",
+     "empat hari",
+     "lima hari",
+     "seminggu",
+     "satu minggu",
+     "*hari yang lalu*"
+    ],
+    "bukti": {}
+   },
+   "lama_minggu": {
+    "label": "Lebih dari 2 minggu",
+    "kata_kunci": [
+     "dua minggu",
+     "tiga minggu",
+     "2 minggu",
+     "3 minggu",
+     "berminggu minggu",
+     "sudah lama",
+     "lebih dari 2 minggu"
+    ],
+    "bukti": {
+     "Diabetic Wounds": 2,
+     "Pressure Wounds": 2,
+     "Venous Wounds": 2,
+     "Abrasions": 0.6,
+     "Bruises": 0.6,
+     "Burns": 0.6,
+     "Cut+Laceration": 0.6
+    }
+   },
+   "lama_bulan": {
+    "label": "Lebih dari 1 bulan / tidak sembuh-sembuh",
+    "kata_kunci": [
+     "sebulan",
+     "satu bulan",
+     "berbulan bulan",
+     "dua bulan",
+     "3 bulan",
+     "tidak kunjung sembuh",
+     "tidak sembuh sembuh",
+     "bertahun tahun",
+     "menahun",
+     "kronis"
+    ],
+    "bukti": {
+     "Diabetic Wounds": 3,
+     "Pressure Wounds": 3,
+     "Venous Wounds": 3,
+     "Abrasions": 0.25,
+     "Bruises": 0.25,
+     "Burns": 0.25,
+     "Cut+Laceration": 0.25
+    }
+   }
+  },
+  "darurat": [
+   {
+    "id": "d_tulang",
+    "kata_kunci": [
+     "tulang terlihat",
+     "tulang kelihatan",
+     "usus keluar",
+     "isi perut keluar",
+     "tertusuk dada",
+     "tertusuk perut",
+     "otot terlihat"
+    ],
+    "pesan": "Kronologi menyebut luka yang sangat dalam atau mengenai dada/perut."
+   },
+   {
+    "id": "d_amputasi",
+    "kata_kunci": [
+     "jari putus",
+     "tangan putus",
+     "kaki putus",
+     "terpotong putus",
+     "amputasi",
+     "tergilas"
+    ],
+    "pesan": "Kronologi menyebut bagian tubuh putus atau tergilas."
+   },
+   {
+    "id": "d_kepala",
+    "semua": [
+     [
+      "kepala",
+      "benturan kepala",
+      "kepala terbentur",
+      "kepala membentur",
+      "terbentur kepala",
+      "kepala kejedot",
+      "kepala kepentok"
+     ],
+     [
+      "muntah",
+      "pingsan",
+      "bingung",
+      "kejang",
+      "tidak sadar",
+      "mengantuk berat",
+      "lemas",
+      "darah dari telinga",
+      "darah dari hidung"
+     ]
+    ],
+    "pesan": "Benturan kepala disertai muntah, pingsan, bingung, atau kejang bisa berarti cedera kepala berat."
+   },
+   {
+    "id": "d_lehernya",
+    "semua": [
+     [
+      "leher",
+      "tulang belakang",
+      "punggung"
+     ],
+     [
+      "lumpuh",
+      "tidak bisa menggerakkan",
+      "mati rasa",
+      "kebas",
+      "tidak bisa gerak"
+     ]
+    ],
+    "pesan": "Nyeri leher/punggung disertai lemah atau mati rasa bisa berarti cedera tulang belakang. Jangan digerakkan."
+   }
+  ],
+  "darurat_fakta": [
+   {
+    "id": "df_listrik_kimia",
+    "fakta": [
+     "mek_kimia_listrik"
+    ],
+    "pesan": "Luka akibat listrik atau bahan kimia perlu penilaian segera di IGD, meski tampak kecil."
+   },
+   {
+    "id": "df_tulang",
+    "fakta": [
+     "gej_tulang_terlihat"
+    ],
+    "pesan": "Luka yang dalam sampai tulang, otot, atau tendon terlihat perlu penanganan segera di IGD."
+   }
+  ],
+  "peringatan": [
+   {
+    "id": "p_diabetes",
+    "jika_semua": [
+     "diabetes"
+    ],
+    "pesan": "Luka pada penderita diabetes mudah terinfeksi dan lambat sembuh. Sebaiknya diperiksakan ke dokter dalam 1-2 hari, jangan menunggu.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_pengencer",
+    "jika_semua": [
+     "pengencer_darah"
+    ],
+    "pesan": "Obat pengencer darah membuat perdarahan dan lebam lebih sulit berhenti. Beri tahu tenaga kesehatan bahwa Anda memakainya.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_kotor",
+    "jika_semua": [
+     "luka_kotor"
+    ],
+    "pesan": "Luka kotor atau tertusuk benda berkarat berisiko tetanus. Tanyakan ke tenaga kesehatan apakah perlu suntik tetanus.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_gigitan",
+    "jika_semua": [
+     "mek_gigitan_hewan"
+    ],
+    "pesan": "Gigitan atau cakaran hewan: cuci dengan sabun dan air mengalir sekitar 15 menit, lalu segera ke fasilitas kesehatan (risiko rabies, tetanus, dan infeksi).",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_bakar_area",
+    "jika_semua": [
+     "mek_panas"
+    ],
+    "jika_salah_satu": [
+     "lok_wajah_kepala",
+     "lok_tangan_sendi",
+     "lok_telapak_kaki",
+     "lok_genital"
+    ],
+    "pesan": "Luka bakar di wajah, tangan, kaki, sendi, atau kelamin perlu dinilai di IGD meski kecil.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_lepuh_bakar",
+    "jika_semua": [
+     "gej_lepuh",
+     "mek_panas"
+    ],
+    "pesan": "Jangan memecahkan lepuh. Lepuh yang luas sebaiknya dinilai tenaga kesehatan.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_infeksi",
+    "jika_semua": [
+     "gej_nanah_bau"
+    ],
+    "pesan": "Nanah atau bau menandakan kemungkinan infeksi. Periksakan ke tenaga kesehatan secepatnya.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_demam",
+    "jika_semua": [
+     "gej_demam"
+    ],
+    "pesan": "Demam bersama luka dapat berarti infeksi. Periksakan ke tenaga kesehatan hari ini.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_nyeri_hebat",
+    "jika_semua": [
+     "gej_nyeri_hebat"
+    ],
+    "pesan": "Nyeri yang sangat hebat tidak sebanding dengan luka kecil dan bisa berarti cedera lebih dalam. Segera periksa.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_tak_nyeri_bakar",
+    "jika_semua": [
+     "gej_tidak_nyeri",
+     "mek_panas"
+    ],
+    "pesan": "Luka bakar yang tidak terasa nyeri bisa berarti lapisan kulit yang dalam. Segera ke IGD.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_wajah",
+    "jika_semua": [
+     "lok_wajah_kepala"
+    ],
+    "jika_salah_satu": [
+     "mek_tajam",
+     "mek_tumpul"
+    ],
+    "pesan": "Luka di wajah atau kepala sebaiknya dinilai tenaga kesehatan (risiko jahitan, cedera kepala, dan bekas luka).",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_kelamin",
+    "jika_semua": [
+     "lok_genital"
+    ],
+    "pesan": "Luka di area kelamin sebaiknya dinilai tenaga kesehatan.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_kronis",
+    "jika_semua": [
+     "lama_bulan"
+    ],
+    "pesan": "Luka yang lebih dari 1 bulan tidak sembuh perlu diperiksa dokter (penyebab dasarnya perlu dicari).",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "p_operasi",
+    "jika_semua": [
+     "bekas_operasi"
+    ],
+    "pesan": "Luka bekas operasi: hubungi dokter atau rumah sakit yang mengoperasi bila ada nyeri meningkat, kemerahan, nanah, atau jahitan terbuka.",
+    "tingkat": "rujuk"
+   }
+  ]
+ },
+ "ruam": {
+  "kelompok": [
+   {
+    "id": "pola",
+    "judul": "Seperti apa ruamnya?",
+    "tipe": "multi",
+    "fakta": [
+     "gatal_hebat",
+     "gatal_malam",
+     "nyeri_terbakar",
+     "kering_sisik",
+     "bentol_pindah",
+     "lepuh_cairan",
+     "krusta_madu",
+     "bintik_coklat",
+     "bintil_rambut"
+    ]
+   },
+   {
+    "id": "lokasi",
+    "judul": "Letak dan bentuk",
+    "tipe": "multi",
+    "fakta": [
+     "pola_cincin",
+     "satu_sisi",
+     "lipatan",
+     "siku_lutut",
+     "area_kontak",
+     "tungkai_bawah",
+     "dekat_mata"
+    ]
+   },
+   {
+    "id": "pemicu",
+    "judul": "Kemungkinan pemicu",
+    "tipe": "multi",
+    "fakta": [
+     "produk_baru",
+     "serangga",
+     "cukur_kolam",
+     "atopi",
+     "obat_baru",
+     "hewan",
+     "menular",
+     "imun_usia"
+    ]
+   },
+   {
+    "id": "penyerta",
+    "judul": "Gejala lain",
+    "tipe": "multi",
+    "fakta": [
+     "gej_demam_r",
+     "menyebar_cepat"
+    ]
+   },
+   {
+    "id": "lama",
+    "judul": "Sudah berapa lama?",
+    "tipe": "single",
+    "fakta": [
+     "lama_baru_r",
+     "lama_hari_r",
+     "lama_minggu_r",
+     "lama_bulan_r"
+    ]
+   }
+  ],
+  "fakta": {
+   "gatal_hebat": {
+    "label": "Gatal sekali",
+    "kata_kunci": [
+     "gatal sekali",
+     "sangat gatal",
+     "gatal banget",
+     "gatal hebat",
+     "gatal parah",
+     "gatal terus"
+    ],
+    "bukti": {
+     "Dermatitis (eksim/kontak)": 2,
+     "Urticaria": 2,
+     "Insect Bite": 1.5,
+     "Tinea": 1.3,
+     "Herpes Zoster": 0.5,
+     "Pigmented purpuric eruption": 0.5
+    }
+   },
+   "gatal_malam": {
+    "label": "Gatal makin parah malam hari",
+    "kata_kunci": [
+     "gatal malam",
+     "gatal di malam",
+     "malam hari gatal",
+     "terutama malam"
+    ],
+    "bukti": {
+     "Dermatitis (eksim/kontak)": 2.5,
+     "Psoriasis": 0.7
+    }
+   },
+   "nyeri_terbakar": {
+    "label": "Nyeri / terasa terbakar / perih sebelum atau saat ruam",
+    "kata_kunci": [
+     "rasa terbakar",
+     "terasa terbakar",
+     "nyeri menyetrum",
+     "nyeri seperti terbakar",
+     "perih",
+     "nyeri saraf",
+     "nyeri tertusuk"
+    ],
+    "bukti": {
+     "Herpes Zoster": 3,
+     "Urticaria": 0.7,
+     "Tinea": 0.6
+    }
+   },
+   "kering_sisik": {
+    "label": "Kulit kering, bersisik tebal keperakan",
+    "kata_kunci": [
+     "bersisik",
+     "*sisik*",
+     "kering mengelupas",
+     "sisik putih",
+     "sisik keperakan",
+     "kulit kering"
+    ],
+    "bukti": {
+     "Psoriasis": 3,
+     "Dermatitis (eksim/kontak)": 1.5,
+     "Tinea": 2
+    }
+   },
+   "bentol_pindah": {
+    "label": "Bentol-bentol timbul tenggelam / berpindah tempat",
+    "kata_kunci": [
+     "bentol",
+     "biduran",
+     "berpindah",
+     "hilang timbul",
+     "hilang dalam sehari",
+     "hilang dalam beberapa jam",
+     "bentol pindah"
+    ],
+    "bukti": {
+     "Urticaria": 6,
+     "Insect Bite": 1.5,
+     "Dermatitis (eksim/kontak)": 0.8
+    }
+   },
+   "lepuh_cairan": {
+    "label": "Lenting / lepuh berisi cairan",
+    "kata_kunci": [
+     "lenting",
+     "lepuh",
+     "melepuh",
+     "gelembung kecil",
+     "gelembung berisi air",
+     "vesikel"
+    ],
+    "bukti": {
+     "Herpes Zoster": 3,
+     "Impetigo": 2,
+     "Dermatitis (eksim/kontak)": 1.3,
+     "Urticaria": 0.3,
+     "Pigmented purpuric eruption": 0.3
+    }
+   },
+   "krusta_madu": {
+    "label": "Koreng kuning seperti madu",
+    "kata_kunci": [
+     "koreng",
+     "kuning madu",
+     "madu",
+     "keropeng kuning",
+     "keropeng",
+     "krusta"
+    ],
+    "bukti": {
+     "Impetigo": 6,
+     "Folliculitis": 1.5
+    }
+   },
+   "bintik_coklat": {
+    "label": "Bintik cokelat kemerahan seperti paprika, tidak gatal",
+    "kata_kunci": [
+     "bintik cokelat",
+     "bintik coklat",
+     "bintik merah kecoklatan",
+     "bintik seperti paprika",
+     "bintik kemerahan kecil",
+     "tidak memucat"
+    ],
+    "bukti": {
+     "Pigmented purpuric eruption": 6,
+     "Urticaria": 0.4
+    }
+   },
+   "bintil_rambut": {
+    "label": "Bintil di pangkal rambut / berisi nanah kecil",
+    "kata_kunci": [
+     "bintil",
+     "jerawat di badan",
+     "bisul kecil",
+     "pangkal rambut",
+     "bintik bernanah",
+     "nanah kecil"
+    ],
+    "bukti": {
+     "Folliculitis": 5,
+     "Impetigo": 1.3,
+     "Insect Bite": 0.8
+    }
+   },
+   "pola_cincin": {
+    "label": "Bentuk cincin / bulat dengan tepi aktif dan tengah lebih jernih",
+    "kata_kunci": [
+     "cincin",
+     "bulat",
+     "melingkar",
+     "tepi merah",
+     "tepi meninggi",
+     "tepi aktif",
+     "kurap",
+     "panu"
+    ],
+    "bukti": {
+     "Tinea": 6,
+     "Dermatitis (eksim/kontak)": 1.2
+    }
+   },
+   "satu_sisi": {
+    "label": "Hanya di satu sisi tubuh, mengikuti garis saraf",
+    "kata_kunci": [
+     "satu sisi",
+     "sebelah kanan saja",
+     "sebelah kiri saja",
+     "sepihak",
+     "satu sisi badan",
+     "mengikuti saraf",
+     "garis saraf",
+     "setengah badan"
+    ],
+    "bukti": {
+     "Herpes Zoster": 7,
+     "Tinea": 0.7,
+     "Urticaria": 0.2
+    }
+   },
+   "lipatan": {
+    "label": "Di lipatan kulit (siku dalam, belakang lutut, leher)",
+    "kata_kunci": [
+     "lipatan",
+     "belakang lutut",
+     "lipatan siku",
+     "siku bagian dalam",
+     "leher",
+     "ketiak"
+    ],
+    "bukti": {
+     "Dermatitis (eksim/kontak)": 3,
+     "Tinea": 1.3,
+     "Psoriasis": 0.8
+    }
+   },
+   "siku_lutut": {
+    "label": "Di siku, lutut, kulit kepala, atau punggung bawah",
+    "kata_kunci": [
+     "siku",
+     "lutut",
+     "kulit kepala",
+     "punggung bawah",
+     "pusar",
+     "bagian luar siku"
+    ],
+    "bukti": {
+     "Psoriasis": 6,
+     "Dermatitis (eksim/kontak)": 0.8
+    }
+   },
+   "area_kontak": {
+    "label": "Di area yang kontak dengan sesuatu (jam tangan, perhiasan, sabun, sarung tangan)",
+    "kata_kunci": [
+     "jam tangan",
+     "perhiasan",
+     "cincin logam",
+     "kalung",
+     "sarung tangan",
+     "karet",
+     "kancing",
+     "ikat pinggang",
+     "tempat menempel"
+    ],
+    "bukti": {
+     "Dermatitis (eksim/kontak)": 5
+    }
+   },
+   "tungkai_bawah": {
+    "label": "Di tungkai bawah (betis, kaki)",
+    "kata_kunci": [
+     "tungkai bawah",
+     "betis",
+     "tulang kering",
+     "punggung kaki",
+     "dua kaki",
+     "kaki bagian bawah"
+    ],
+    "bukti": {
+     "Pigmented purpuric eruption": 4,
+     "Insect Bite": 1.3
+    }
+   },
+   "produk_baru": {
+    "label": "Memakai sabun / kosmetik / deterjen / produk baru",
+    "kata_kunci": [
+     "sabun baru",
+     "produk baru",
+     "kosmetik baru",
+     "deterjen baru",
+     "skincare baru",
+     "pelembap baru",
+     "pewangi",
+     "cat rambut",
+     "pewarna",
+     "parfum baru"
+    ],
+    "bukti": {
+     "Dermatitis (eksim/kontak)": 5
+    }
+   },
+   "serangga": {
+    "label": "Digigit serangga (nyamuk, kutu busuk, tungau, semut)",
+    "kata_kunci": [
+     "gigitan nyamuk",
+     "digigit nyamuk",
+     "gigitan serangga",
+     "digigit serangga",
+     "kutu busuk",
+     "tungau",
+     "digigit semut",
+     "gigitan semut",
+     "tawon",
+     "lebah",
+     "ulat bulu",
+     "digigit kutu"
+    ],
+    "bukti": {
+     "Insect Bite": 6,
+     "Urticaria": 1.3
+    }
+   },
+   "cukur_kolam": {
+    "label": "Habis bercukur, waxing, atau berendam di kolam / jacuzzi",
+    "kata_kunci": [
+     "bercukur",
+     "cukur",
+     "waxing",
+     "kolam renang",
+     "jacuzzi",
+     "berendam",
+     "mencabut bulu"
+    ],
+    "bukti": {
+     "Folliculitis": 4,
+     "Dermatitis (eksim/kontak)": 1.2
+    }
+   },
+   "atopi": {
+    "label": "Riwayat eksim / alergi / asma / rinitis (diri atau keluarga)",
+    "kata_kunci": [
+     "riwayat eksim",
+     "riwayat alergi",
+     "asma",
+     "rinitis alergi",
+     "alergi debu",
+     "dermatitis atopik",
+     "keluarga eksim",
+     "bersin bersin"
+    ],
+    "bukti": {
+     "Dermatitis (eksim/kontak)": 3,
+     "Urticaria": 1.3
+    }
+   },
+   "obat_baru": {
+    "label": "Baru memakai obat atau suplemen baru",
+    "kata_kunci": [
+     "obat baru",
+     "baru minum obat",
+     "baru makan obat",
+     "antibiotik",
+     "suplemen baru",
+     "baru mulai obat",
+     "habis minum obat",
+     "setelah minum obat"
+    ],
+    "bukti": {
+     "Urticaria": 2,
+     "Pigmented purpuric eruption": 1.5
+    }
+   },
+   "hewan": {
+    "label": "Kontak dengan hewan (kucing, anjing, sapi) atau tanah",
+    "kata_kunci": [
+     "kucing",
+     "anjing",
+     "hewan peliharaan",
+     "sapi",
+     "berkebun",
+     "tanah",
+     "kontak hewan",
+     "kelinci"
+    ],
+    "bukti": {
+     "Tinea": 2.5,
+     "Insect Bite": 1.3
+    }
+   },
+   "menular": {
+    "label": "Sekitar ada yang tertular / sering berbagi handuk, baju, atau kamar",
+    "kata_kunci": [
+     "menular",
+     "tertular",
+     "teman sekolah",
+     "adik juga",
+     "keluarga juga",
+     "satu rumah juga",
+     "berbagi handuk",
+     "pinjam handuk",
+     "anak sekolah"
+    ],
+    "bukti": {
+     "Impetigo": 3,
+     "Tinea": 1.8,
+     "Insect Bite": 1.3
+    }
+   },
+   "imun_usia": {
+    "label": "Usia lanjut, stres berat, atau daya tahan tubuh menurun",
+    "kata_kunci": [
+     "lansia",
+     "usia lanjut",
+     "stres berat",
+     "daya tahan tubuh menurun",
+     "hiv",
+     "kemoterapi",
+     "imunosupresan",
+     "kurang tidur lama",
+     "kelelahan berat"
+    ],
+    "bukti": {
+     "Herpes Zoster": 2,
+     "Psoriasis": 1.3
+    }
+   },
+   "gej_demam_r": {
+    "label": "Demam",
+    "kata_kunci": [
+     "demam",
+     "panas badan",
+     "meriang",
+     "menggigil"
+    ],
+    "bukti": {}
+   },
+   "dekat_mata": {
+    "label": "Di dekat mata, dahi, atau ujung hidung",
+    "kata_kunci": [
+     "dekat mata",
+     "sekitar mata",
+     "dahi",
+     "ujung hidung",
+     "kelopak mata",
+     "pelipis"
+    ],
+    "bukti": {
+     "Herpes Zoster": 1.5
+    }
+   },
+   "menyebar_cepat": {
+    "label": "Menyebar cepat dalam hitungan jam",
+    "kata_kunci": [
+     "menyebar cepat",
+     "cepat menyebar",
+     "makin meluas",
+     "dalam hitungan jam",
+     "cepat sekali meluas",
+     "bertambah banyak cepat"
+    ],
+    "bukti": {}
+   },
+   "lama_baru_r": {
+    "label": "Baru muncul (hari ini / kemarin)",
+    "kata_kunci": [
+     "baru muncul",
+     "baru saja",
+     "hari ini",
+     "kemarin",
+     "semalam",
+     "tadi pagi",
+     "tadi malam",
+     "beberapa jam"
+    ],
+    "bukti": {
+     "Urticaria": 2,
+     "Insect Bite": 1.5,
+     "Herpes Zoster": 1.3,
+     "Psoriasis": 0.5
+    }
+   },
+   "lama_hari_r": {
+    "label": "Beberapa hari",
+    "kata_kunci": [
+     "beberapa hari",
+     "tiga hari",
+     "empat hari",
+     "lima hari",
+     "seminggu",
+     "satu minggu"
+    ],
+    "bukti": {
+     "Herpes Zoster": 1.2,
+     "Impetigo": 1.2
+    }
+   },
+   "lama_minggu_r": {
+    "label": "Lebih dari 2 minggu",
+    "kata_kunci": [
+     "dua minggu",
+     "tiga minggu",
+     "2 minggu",
+     "3 minggu",
+     "berminggu minggu",
+     "sudah lama",
+     "sebulan"
+    ],
+    "bukti": {
+     "Psoriasis": 2,
+     "Tinea": 2,
+     "Dermatitis (eksim/kontak)": 1.5,
+     "Urticaria": 0.5,
+     "Herpes Zoster": 0.5
+    }
+   },
+   "lama_bulan_r": {
+    "label": "Lebih dari 3 bulan / hilang timbul menahun",
+    "kata_kunci": [
+     "berbulan bulan",
+     "bertahun tahun",
+     "menahun",
+     "hilang timbul",
+     "kambuh kambuhan",
+     "kambuhan",
+     "kronis",
+     "3 bulan"
+    ],
+    "bukti": {
+     "Psoriasis": 3,
+     "Dermatitis (eksim/kontak)": 3,
+     "Tinea": 1.5,
+     "Pigmented purpuric eruption": 2,
+     "Urticaria": 0.4,
+     "Herpes Zoster": 0.2,
+     "Impetigo": 0.3,
+     "Insect Bite": 0.2
+    }
+   }
+  },
+  "darurat": [
+   {
+    "id": "rd_lepuh_obat",
+    "semua": [
+     [
+      "kulit mengelupas",
+      "kulit melepuh luas",
+      "kulit terkelupas",
+      "lepuh di mulut",
+      "luka di mulut",
+      "mata merah dan nyeri",
+      "luka di kelamin",
+      "kulit lepas"
+     ],
+     [
+      "obat",
+      "demam",
+      "antibiotik",
+      "baru minum"
+     ]
+    ],
+    "pesan": "Kulit mengelupas atau melepuh luas bersama obat/demam bisa berarti reaksi obat berat (SJS/TEN)."
+   },
+   {
+    "id": "rd_leher_kaku",
+    "kata_kunci": [
+     "leher kaku",
+     "kaku kuduk",
+     "tidak bisa menekuk leher"
+    ],
+    "pesan": "Leher kaku disertai ruam dan demam bisa berarti infeksi berat."
+   },
+   {
+    "id": "rd_petekie_demam",
+    "semua": [
+     [
+      "tidak memucat",
+      "bintik ungu",
+      "bintik merah ungu",
+      "bintik hitam"
+     ],
+     [
+      "demam",
+      "panas",
+      "lemas sekali",
+      "tidak sadar"
+     ]
+    ],
+    "pesan": "Bintik ungu yang tidak memucat disertai demam perlu penanganan segera."
+   }
+  ],
+  "darurat_fakta": [],
+  "peringatan": [
+   {
+    "id": "r_obat",
+    "jika_semua": [
+     "obat_baru"
+    ],
+    "pesan": "Ruam setelah obat baru: tanyakan ke dokter atau apoteker apakah obat itu perlu diganti. Jangan menghentikan obat penting (mis. obat jantung, kejang, atau diabetes) tanpa bertanya lebih dulu.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "r_mata",
+    "jika_semua": [
+     "dekat_mata"
+    ],
+    "pesan": "Ruam di sekitar mata, dahi, atau ujung hidung perlu dinilai dokter segera karena bisa mengenai mata.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "r_demam_sebar",
+    "jika_semua": [
+     "gej_demam_r",
+     "menyebar_cepat"
+    ],
+    "pesan": "Demam dengan ruam yang cepat menyebar perlu diperiksa hari ini juga.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "r_hz",
+    "jika_semua": [
+     "satu_sisi",
+     "nyeri_terbakar"
+    ],
+    "pesan": "Ruam satu sisi yang nyeri-terbakar mengarah ke herpes zoster. Pengobatan paling efektif bila dimulai dalam 3 hari sejak ruam muncul.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "r_imun",
+    "jika_semua": [
+     "imun_usia",
+     "lepuh_cairan"
+    ],
+    "pesan": "Lepuh pada orang dengan daya tahan tubuh menurun atau usia lanjut perlu diperiksa dokter segera.",
+    "tingkat": "rujuk"
+   },
+   {
+    "id": "r_menular",
+    "jika_semua": [
+     "menular",
+     "krusta_madu"
+    ],
+    "pesan": "Koreng yang menular: pisahkan handuk dan pakaian, cuci tangan, dan periksa ke dokter.",
+    "tingkat": "rujuk"
+   }
+  ]
+ }
+}

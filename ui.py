@@ -670,6 +670,47 @@ hr {
     margin: 0.65rem 0 !important;
     border-color: #E7F2F1 !important;
 }
+
+.warn-card {
+    background: var(--amber-bg);
+    border: 1px solid rgba(148, 98, 0, 0.22);
+    border-left: 4px solid #E0A100;
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.9rem;
+}
+.warn-title { font-size: 0.92rem; font-weight: 800; color: var(--amber-text); margin: 0 0 0.45rem 0; }
+.warn-list { margin: 0; padding-left: 1.1rem; color: #5A4300; font-size: 0.85rem; line-height: 1.52; }
+.dont-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(232, 89, 80, 0.25);
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.9rem;
+}
+.dont-title { font-size: 0.92rem; font-weight: 800; color: #B4322A; margin: 0 0 0.45rem 0; }
+.dont-list { margin: 0; padding-left: 1.1rem; color: #5C2B28; font-size: 0.85rem; line-height: 1.52; list-style: none; }
+.dont-list li::before { content: "\\2716\\00a0\\00a0"; color: var(--coral); font-size: 0.75rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+.chip {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    border: 1px solid var(--teal-border);
+    border-radius: 999px;
+    padding: 0.22rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.wa-card {
+    background: #F1FBF4;
+    border: 1px solid rgba(37, 160, 90, 0.28);
+    border-radius: 18px;
+    padding: 1rem 1.1rem 0.7rem 1.1rem;
+    margin-bottom: 0.5rem;
+}
+.wa-title { font-size: 0.95rem; font-weight: 800; color: #1A6B3C; margin: 0 0 0.3rem 0; }
+.wa-note { font-size: 0.8rem; color: #355844; line-height: 1.5; margin: 0; }
+.perjalanan { font-size: 0.82rem; color: var(--muted); margin: 0 0 0.9rem 0.2rem; }
 </style>
 """
 
@@ -737,7 +778,7 @@ def hero_card(kicker: str, title: str, desc: str, tervalidasi: bool):
 
 
 def step_tracker(active_step: int):
-    labels = [(1, "Foto"), (2, "Tanda Bahaya"), (3, "Hasil")]
+    labels = [(1, "Foto"), (2, "Bahaya"), (3, "Kronologi"), (4, "Hasil")]
     parts = []
     for idx, (num, text) in enumerate(labels):
         cls = "done" if num < active_step else ("active" if num == active_step else "")
@@ -766,16 +807,16 @@ def photo_badge():
     )
 
 
-def result_luka_card(nama: str, conf: float, second_text: str = ""):
+def result_luka_card(nama: str, conf: float, second_text: str = "", conf_label: str = "Tingkat keyakinan model", pill: str = "Hasil Perkiraan Luka"):
     pct = max(0, min(100, round(conf * 100)))
     second_html = f'<p class="second-chip">{html.escape(second_text)}</p>' if second_text else ""
     _render_html(
         f"""
         <div class="result-card">
-            <span class="status-pill">Hasil Perkiraan Luka</span>
+            <span class="status-pill">{html.escape(pill)}</span>
             <div class="result-name">{html.escape(nama)}</div>
             <div class="conf-row">
-                <span class="conf-label">Tingkat keyakinan model</span>
+                <span class="conf-label">{html.escape(conf_label)}</span>
                 <span class="conf-val">{pct}%</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:{pct}%;"></div></div>
@@ -865,6 +906,62 @@ def emergency_card(judul: str, pesan: str, langkah_sementara: list):
         """
     )
     guidance_card("", "Langkah sementara sambil menunggu bantuan", langkah_sementara)
+
+
+def notice_card(judul: str, items: list):
+    """Peringatan rujukan tambahan dari kronologi (kuning; bukan darurat)."""
+    li = "".join(f"<li>{html.escape(r)}</li>" for r in items)
+    _render_html(
+        f"""
+        <div class="warn-card">
+            <div class="warn-title">{html.escape(judul)}</div>
+            <ul class="warn-list">{li}</ul>
+        </div>
+        """
+    )
+
+
+def dont_card(items: list):
+    if not items:
+        return
+    li = "".join(f"<li>{html.escape(r)}</li>" for r in items)
+    _render_html(
+        f"""
+        <div class="dont-card">
+            <div class="dont-title">Yang sebaiknya TIDAK dilakukan</div>
+            <ul class="dont-list">{li}</ul>
+        </div>
+        """
+    )
+
+
+def info_text(teks: str):
+    _render_html(f'<p class="perjalanan">{html.escape(teks)}</p>')
+
+
+def chips_card(judul: str, labels: list):
+    chips = "".join(f'<span class="chip">{html.escape(x)}</span>' for x in labels)
+    _render_html(
+        f"""
+        <div class="soft-card">
+            <div class="card-title" style="margin-bottom:0.2rem;">{html.escape(judul)}</div>
+            <div class="chip-row">{chips}</div>
+        </div>
+        """
+    )
+
+
+def wa_card(nama_dokter: str, url: str, catatan: str = ""):
+    """Ajakan konsultasi lewat WhatsApp. Tombol memakai st.link_button; foto tidak ikut terkirim."""
+    _render_html(
+        f"""
+        <div class="wa-card">
+            <div class="wa-title">Ingin konsultasi lebih lanjut dengan {html.escape(nama_dokter)}?</div>
+            <p class="wa-note">{html.escape(catatan or "Pesan sudah terisi otomatis dan bisa Anda ubah sebelum dikirim. Foto dikirim sendiri di WhatsApp. Ini bukan pengganti nomor darurat.")}</p>
+        </div>
+        """
+    )
+    st.link_button(f"Hubungi {nama_dokter} lewat WhatsApp", url, width="stretch")
 
 
 def disclaimer_box(text: str):

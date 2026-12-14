@@ -4,6 +4,8 @@ import json
 import streamlit as st
 
 import flow
+import konsultasi
+import kronologi
 import logic
 import ui
 from flow import MODUL_LUKA, MODUL_RUAM
@@ -24,7 +26,7 @@ MODUL = {
     MODUL_LUKA: dict(
         kicker="Modul Luka Cedera",
         judul="Kenali Luka & Pertolongan Pertama",
-        deskripsi="Unggah atau ambil foto luka, jawab skrining tanda bahaya, lalu ikuti langkah pertolongan pertama.",
+        deskripsi="Unggah foto luka, jawab skrining tanda bahaya, ceritakan kronologinya, lalu ikuti langkah pertolongan pertama sesuai jenis luka.",
         berkas=dict(tflite="model_luka.tflite", labels="labels.json", config="config.json"),
         guidance="guidance.json",
         unggah="Pilih foto luka (JPG atau PNG)",
@@ -39,7 +41,7 @@ MODUL = {
     MODUL_RUAM: dict(
         kicker="Modul Ruam & Kulit",
         judul="Kenali Ruam & Kapan ke Dokter",
-        deskripsi="Unggah foto kelainan kulit, jawab skrining tanda bahaya, lalu lihat tiga kemungkinan terdekat dan langkah awalnya.",
+        deskripsi="Unggah foto kelainan kulit, jawab skrining tanda bahaya, ceritakan kronologinya, lalu lihat tiga kemungkinan terdekat dan langkah awalnya.",
         berkas=dict(tflite="model_ruam.tflite", labels="labels_ruam.json", config="config_ruam.json"),
         guidance="guidance_ruam.json",
         unggah="Pilih foto ruam (JPG atau PNG)",
@@ -56,7 +58,18 @@ MODUL = {
 
 @st.cache_resource
 def load_model(modul: str):
-    return logic.Model(MODEL_DIR, **MODUL[modul]["berkas"])
+    return logic.Model(MODEL_DIR, **MODUL[modul]["berkas"])  # type: ignore[arg-type]
+
+
+@st.cache_data
+def load_rules():
+    p = BASE / "kronologi_rules.json"
+    return kronologi.load_rules(p) if p.exists() else None
+
+
+@st.cache_data
+def load_pengaturan():
+    return konsultasi.muat_pengaturan(BASE / "pengaturan.json")
 
 
 @st.cache_data
@@ -139,4 +152,4 @@ else:
     data = f.getvalue()
     with step_slot:
         ui.step_tracker(2)
-    flow.render(data, model, guidance, modul, step_slot=step_slot)
+    flow.render(data, model, guidance, modul, step_slot=step_slot, rules=load_rules(), pengaturan=load_pengaturan())
