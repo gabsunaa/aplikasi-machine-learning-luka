@@ -39,7 +39,8 @@ html, body, [class*="css"], .stApp {
 }
 
 header[data-testid="stHeader"] {
-    background: transparent !important;
+    background: rgba(235, 248, 247, 0.82) !important;
+    backdrop-filter: blur(8px);
 }
 
 .block-container {
@@ -687,12 +688,18 @@ SHIELD_SVG = """
 """
 
 
+def _render_html(markup: str):
+    """Kirim HTML tanpa indentasi/baris kosong agar Markdown tidak mengubahnya jadi blok kode."""
+    compact = "".join(line.strip() for line in markup.splitlines() if line.strip())
+    st.markdown(compact, unsafe_allow_html=True)
+
+
 def inject_styles():
     st.markdown(CSS, unsafe_allow_html=True)
 
 
 def top_bar():
-    st.markdown(
+    _render_html(
         f"""
         <div class="app-topbar">
             <div class="app-brand">
@@ -704,8 +711,7 @@ def top_bar():
             </div>
             <a class="sos-pill" href="tel:119">Darurat 119</a>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
@@ -715,7 +721,7 @@ def hero_card(kicker: str, title: str, desc: str, tervalidasi: bool):
         if tervalidasi
         else '<div class="demo-pill">Versi demo &bull; Panduan belum divalidasi dokter</div>'
     )
-    st.markdown(
+    _render_html(
         f"""
         <div class="hero-card">
             <div class="hero-copy">
@@ -726,8 +732,7 @@ def hero_card(kicker: str, title: str, desc: str, tervalidasi: bool):
             </div>
             <div class="hero-badge">{SHIELD_SVG}</div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
@@ -743,30 +748,28 @@ def step_tracker(active_step: int):
         if idx < len(labels) - 1:
             line_cls = "done" if num < active_step else ""
             parts.append(f'<div class="step-line {line_cls}"></div>')
-    st.markdown(f'<div class="step-bar">{"".join(parts)}</div>', unsafe_allow_html=True)
+    _render_html(f'<div class="step-bar">{"".join(parts)}</div>')
 
 
 def section_header(title: str, subtitle: str = ""):
     sub_html = f'<p class="card-sub">{html.escape(subtitle)}</p>' if subtitle else ""
-    st.markdown(
-        f'<div class="card-title-row"><div class="card-title">{html.escape(title)}</div></div>{sub_html}',
-        unsafe_allow_html=True,
+    _render_html(
+        f'<div class="card-title-row"><div class="card-title">{html.escape(title)}</div></div>{sub_html}'
     )
 
 
 def photo_badge():
-    st.markdown(
+    _render_html(
         '<div style="text-align:center; margin-top:-0.25rem; margin-bottom:0.65rem;">'
         '<span class="status-pill">&#10003; Foto diterima &bull; Siap diperiksa</span>'
-        "</div>",
-        unsafe_allow_html=True,
+        "</div>"
     )
 
 
 def result_luka_card(nama: str, conf: float, second_text: str = ""):
     pct = max(0, min(100, round(conf * 100)))
     second_html = f'<p class="second-chip">{html.escape(second_text)}</p>' if second_text else ""
-    st.markdown(
+    _render_html(
         f"""
         <div class="result-card">
             <span class="status-pill">Hasil Perkiraan Luka</span>
@@ -778,22 +781,20 @@ def result_luka_card(nama: str, conf: float, second_text: str = ""):
             <div class="bar-track"><div class="bar-fill" style="width:{pct}%;"></div></div>
             {second_html}
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
 def result_status_card(badge: str, title: str, body: str, variant: str = "warn"):
     pill_cls = "warn" if variant == "warn" else ("info" if variant == "info" else "")
-    st.markdown(
+    _render_html(
         f"""
         <div class="result-card {variant}">
             <span class="status-pill {pill_cls}">{html.escape(badge)}</span>
             <div class="result-name">{html.escape(title)}</div>
             <p class="card-sub" style="margin-bottom:0;">{html.escape(body)}</p>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
@@ -817,7 +818,7 @@ def ruam_rank_cards(items: list):
             </div>
             """
         )
-    st.markdown("".join(cards), unsafe_allow_html=True)
+    _render_html("".join(cards))
 
 
 def guidance_card(ringkas: str, judul_langkah: str, langkah: list):
@@ -826,33 +827,31 @@ def guidance_card(ringkas: str, judul_langkah: str, langkah: list):
         for i, s in enumerate(langkah, 1)
     )
     ringkas_html = f'<p class="card-sub">{html.escape(ringkas)}</p>' if ringkas else ""
-    st.markdown(
+    _render_html(
         f"""
         <div class="soft-card">
             <div class="card-title" style="margin-bottom:0.35rem;">{html.escape(judul_langkah)}</div>
             {ringkas_html}
             {rows}
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
 def referral_card(items: list):
     li = "".join(f"<li>{html.escape(r)}</li>" for r in items)
-    st.markdown(
+    _render_html(
         f"""
         <div class="rujuk-card">
             <div class="rujuk-title">Periksa ke tenaga kesehatan bila:</div>
             <ul class="rujuk-list">{li}</ul>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
 def emergency_card(judul: str, pesan: str, langkah_sementara: list):
-    st.markdown(
+    _render_html(
         f"""
         <div class="sos-card">
             <span class="sos-badge">Tanda Bahaya Terdeteksi</span>
@@ -863,11 +862,10 @@ def emergency_card(judul: str, pesan: str, langkah_sementara: list):
                 <a class="sos-btn alt" href="tel:112">Hubungi 112</a>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
     guidance_card("", "Langkah sementara sambil menunggu bantuan", langkah_sementara)
 
 
 def disclaimer_box(text: str):
-    st.markdown(f'<div class="disclaimer-box">{html.escape(text)}</div>', unsafe_allow_html=True)
+    _render_html(f'<div class="disclaimer-box">{html.escape(text)}</div>')
