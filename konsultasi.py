@@ -104,6 +104,12 @@ SPESIALIS_LUKA = {
         "alasan": "Luka vena berkaitan dengan gangguan aliran balik pembuluh darah tungkai sehingga perlu evaluasi vaskular dan terapi kompresi yang aman.",
         "cari": "Dokter Spesialis Bedah Vaskular terdekat",
     },
+    "Bukan_luka": {
+        "spesialis": "Dokter Spesialis Dermatologi, Venereologi & Estetika (Sp.D.V.E. / Sp.KK)",
+        "alternatif": "Dokter Umum di Puskesmas / Klinik, atau coba modul Ruam / kelainan kulit di atas",
+        "alasan": "Foto tidak dikenali sebagai luka cedera dan lebih mengarah pada kelainan kulit/ruam; pemeriksaan langsung dokter spesialis kulit membantu menentukan penyebab dan obat yang tepat.",
+        "cari": "Dokter Spesialis Kulit dan Kelamin terdekat",
+    },
 }
 
 SPESIALIS_RUAM_KHUSUS = {

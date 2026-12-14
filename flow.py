@@ -445,6 +445,7 @@ def render(data: bytes, model, guidance: dict, modul: str = MODUL_LUKA, step_slo
         )
         ui.guidance_card("", "Yang sebaiknya dilakukan", g["langkah"])
         ui.referral_card(g["rujuk"])
+        _kartu_spesialis(res["label"], ruam=False)
         ui.disclaimer_box(DISCLAIMER)
         return
 
