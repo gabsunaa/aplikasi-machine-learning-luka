@@ -1,10 +1,12 @@
 from pathlib import Path
 import json
+from functools import partial
 
 import streamlit as st
 
 import flow
 import konsultasi
+import llm_kronologi
 import kronologi
 import logic
 import ui
@@ -70,6 +72,27 @@ def load_rules():
 @st.cache_data
 def load_pengaturan():
     return konsultasi.muat_pengaturan(BASE / "pengaturan.json")
+
+
+def siapkan_llm():
+    """Fungsi pembaca kronologi AI (Gemini) bila kunci tersedia di Streamlit secrets; selain itu None."""
+    try:
+        kunci = st.secrets.get("GEMINI_API_KEY", "")
+        model = st.secrets.get("GEMINI_MODEL", llm_kronologi.MODEL_BAWAAN)
+    except Exception:
+        kunci, model = "", llm_kronologi.MODEL_BAWAAN
+    if not kunci:
+        return None
+    return partial(_baca_ai, kunci, model)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _cache_ai(kunci: str, model: str, teks: str, modul_key: str, rules_json: str):
+    return llm_kronologi.ekstrak(teks, json.loads(rules_json)[modul_key], kunci, model=model)
+
+
+def _baca_ai(kunci, model, teks, modul_key):
+    return _cache_ai(kunci, model, teks, modul_key, json.dumps(load_rules()))
 
 
 @st.cache_data
@@ -152,4 +175,4 @@ else:
     data = f.getvalue()
     with step_slot:
         ui.step_tracker(2)
-    flow.render(data, model, guidance, modul, step_slot=step_slot, rules=load_rules(), pengaturan=load_pengaturan())
+    flow.render(data, model, guidance, modul, step_slot=step_slot, rules=load_rules(), pengaturan=load_pengaturan(), llm=siapkan_llm())

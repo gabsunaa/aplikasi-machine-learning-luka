@@ -97,13 +97,16 @@ def cek_darurat(teks: str, rules: dict, modul_key: str) -> list:
     return keluar
 
 
-def kumpulkan_fakta(teks: str, pilihan: list, rules_modul: dict, negasi=NEGASI_BAWAAN) -> dict:
+def kumpulkan_fakta(teks: str, pilihan: list, rules_modul: dict, negasi=NEGASI_BAWAAN, tambahan_ai=()) -> dict:
     """Gabungkan fakta dari teks dan pilihan cepat. {fakta_id: 'tertulis ...' / 'dipilih'}.
 
     Kelompok bertipe 'single' (mis. lama keluhan) hanya boleh satu fakta: pilihan pengguna menang,
     jika tidak ada pilihan diambil yang terakhir (terpanjang) dari teks.
     """
     fakta = {fid: f'tertulis "{frasa}"' for fid, frasa in deteksi(teks, rules_modul, negasi).items()}
+    for fid in tambahan_ai or []:
+        if fid in rules_modul["fakta"] and fid not in fakta:
+            fakta[fid] = "dibaca AI"
     for fid in pilihan or []:
         if fid in rules_modul["fakta"]:
             fakta[fid] = "dipilih"
@@ -113,7 +116,8 @@ def kumpulkan_fakta(teks: str, pilihan: list, rules_modul: dict, negasi=NEGASI_B
         ada = [f for f in kel["fakta"] if f in fakta]
         if len(ada) > 1:
             dipilih = [f for f in ada if fakta[f] == "dipilih"]
-            simpan = dipilih[-1] if dipilih else ada[-1]
+            ai = [f for f in ada if fakta[f] == "dibaca AI"]
+            simpan = dipilih[-1] if dipilih else (ada[-1] if len(ai) == len(ada) or not ai else [f for f in ada if f not in ai][-1])
             for f in ada:
                 if f != simpan:
                     del fakta[f]

@@ -155,7 +155,7 @@ def _reset_kron(sig: str):
         st.session_state.pop("kron", None)
 
 
-def _form_kronologi(rm: dict, sig: str, ruam: bool):
+def _form_kronologi(rm: dict, sig: str, ruam: bool, llm=None):
     """Langkah 3: pilihan cepat + teks bebas. Boleh dilewati."""
     fakta = rm["fakta"]
     with st.container(border=True):
@@ -190,6 +190,12 @@ def _form_kronologi(rm: dict, sig: str, ruam: bool):
                 ),
             )
             st.caption("Jangan menuliskan nama, alamat, atau data pribadi lain.")
+            izin = False
+            if llm:
+                izin = st.checkbox(
+                    "Izinkan AI membaca cerita saya agar lebih akurat. Teks cerita (tanpa foto) dikirim ke layanan AI (Google Gemini) dan tidak disimpan aplikasi ini.",
+                    key=f"kron_{sig}_izin",
+                )
             lanjut = st.form_submit_button("Lanjutkan ke hasil", type="primary", width="stretch")
             lewati = st.form_submit_button("Lewati kronologi", width="stretch")
     if lanjut or lewati:
@@ -200,7 +206,13 @@ def _form_kronologi(rm: dict, sig: str, ruam: bool):
                 dipilih += v
             elif v:
                 dipilih.append(v)
-        st.session_state["kron"] = {"sig": sig, "text": (teks or "").strip(), "fakta": dipilih, "lewati": bool(lewati)}
+        teks_bersih = (teks or "").strip()
+        dari_ai = {}
+        if llm and izin and teks_bersih and not lewati:
+            with st.spinner("AI membaca kronologi..."):
+                dari_ai = llm(teks_bersih, "ruam" if ruam else "luka")
+        st.session_state["kron"] = {"sig": sig, "text": teks_bersih, "fakta": dipilih, "lewati": bool(lewati),
+                                    "ai": list(dari_ai), "ai_dicoba": bool(llm and izin and teks_bersih and not lewati)}
         st.rerun()
     st.info("Isi bagian di atas lalu tekan **Lanjutkan ke hasil**, atau pilih **Lewati kronologi**.")
 
@@ -234,7 +246,7 @@ def _kartu_wa(pengaturan, modul, res, guidance, teks, pilihan_label, ruam):
     ui.wa_card(dokter, konsultasi.buat_url(cfg["nomor"], pesan))
 
 
-def render(data: bytes, model, guidance: dict, modul: str = MODUL_LUKA, step_slot=None, rules=None, pengaturan=None):
+def render(data: bytes, model, guidance: dict, modul: str = MODUL_LUKA, step_slot=None, rules=None, pengaturan=None, llm=None):
     # kunci widget memuat modul agar jawaban satu modul tidak terbawa ke modul lain
     sig = photo_sig(data, modul)
     ruam = modul == MODUL_RUAM
@@ -322,14 +334,15 @@ def render(data: bytes, model, guidance: dict, modul: str = MODUL_LUKA, step_slo
                 ui.step_tracker(3)
         kr = st.session_state.get("kron")
         if not kr or kr.get("sig") != sig:
-            _form_kronologi(rm, sig, ruam)
+            _form_kronologi(rm, sig, ruam, llm)
             return
         teks = "" if kr["lewati"] else kr["text"]
         pilihan = [] if kr["lewati"] else list(kr["fakta"])
+        fakta_ai = [] if kr["lewati"] else list(kr.get("ai", []))
         with st.expander("Ubah kronologi"):
             st.button("Isi ulang kronologi", key=f"ulang_kron_{sig}", on_click=_reset_kron, args=(sig,), width="stretch")
     else:
-        teks, pilihan = "", []
+        teks, pilihan, fakta_ai = "", [], []
 
     if step_slot is not None:
         with step_slot:
@@ -338,7 +351,7 @@ def render(data: bytes, model, guidance: dict, modul: str = MODUL_LUKA, step_slo
     # Tanda bahaya yang tertulis di kronologi -> kartu darurat (kronologi hanya boleh menaikkan kewaspadaan)
     if rm:
         hit = kron.cek_darurat(teks, rules, modul_key)
-        hit_f = kron.darurat_fakta(kron.kumpulkan_fakta(teks, pilihan, rm, rules.get("negasi", kron.NEGASI_BAWAAN)), rm)
+        hit_f = kron.darurat_fakta(kron.kumpulkan_fakta(teks, pilihan, rm, rules.get("negasi", kron.NEGASI_BAWAAN), tambahan_ai=fakta_ai), rm)
         alasan_darurat = [h["pesan"] for h in hit] + [h["pesan"] for h in hit_f]
         if alasan_darurat:
             d = guidance["darurat"]
@@ -357,7 +370,7 @@ def render(data: bytes, model, guidance: dict, modul: str = MODUL_LUKA, step_slo
     fakta, fakta_ids, konflik = {}, [], False
     res = res_foto
     if rm:
-        fakta = kron.kumpulkan_fakta(teks, pilihan, rm, rules.get("negasi", kron.NEGASI_BAWAAN))
+        fakta = kron.kumpulkan_fakta(teks, pilihan, rm, rules.get("negasi", kron.NEGASI_BAWAAN), tambahan_ai=fakta_ai)
         fakta_ids = list(fakta)
         if fakta_ids:
             gab, _, _, konflik = kron.gabung(probs, model.labels, fakta_ids, rm, rules.get("gabungan"))
