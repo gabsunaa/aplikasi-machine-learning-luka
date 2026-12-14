@@ -4,4 +4,6 @@ __pycache__/
 .agents/
 model_lama/
 * copy*
+.streamlit/secrets.toml
+
 
