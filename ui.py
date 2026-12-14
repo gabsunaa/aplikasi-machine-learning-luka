@@ -653,6 +653,68 @@ div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) span {
     flex-shrink: 0;
 }
 
+/* Specialist Referral Card */
+.spec-card {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F1FBF9 100%);
+    border: 1.5px solid rgba(20, 163, 160, 0.30);
+    border-radius: 22px;
+    padding: 1.15rem 1.2rem;
+    box-shadow: 0 8px 24px rgba(15, 76, 82, 0.08);
+    margin-bottom: 0.75rem;
+}
+.spec-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 0.65rem;
+}
+.spec-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #17B2AF 0%, #0E8F8C 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(20, 163, 160, 0.25);
+}
+.spec-kicker {
+    display: inline-block;
+    font-size: 0.69rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.32rem;
+}
+.spec-name {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.28;
+    margin: 0;
+}
+.spec-reason {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 0.5rem 0;
+}
+.spec-alt {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--muted);
+    background: #F6FCFB;
+    border: 1px solid #E2F1F0;
+    border-radius: 12px;
+    padding: 0.55rem 0.75rem;
+    margin: 0;
+}
+
 /* Disclaimer Footer */
 .disclaimer-box {
     background: rgba(255, 255, 255, 0.75);
@@ -949,6 +1011,42 @@ def chips_card(judul: str, labels: list):
         </div>
         """
     )
+
+
+DOCTOR_SVG = """
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M6 3v5a4 4 0 0 0 8 0V3" stroke="white" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M10 12v3a5 5 0 0 0 10 0v-2" stroke="white" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="20" cy="11" r="2" fill="white"/>
+  <path d="M4.5 3h3M12.5 3h3" stroke="white" stroke-width="1.9" stroke-linecap="round"/>
+</svg>
+"""
+
+
+def specialist_card(spesialis: str, alasan: str, alternatif: str = "", maps_url: str = ""):
+    """Kartu arahan untuk menghubungi dokter spesialis yang sesuai dengan hasil deteksi."""
+    alt_html = (
+        f'<p class="spec-alt"><strong>Alternatif / faskes awal:</strong> {html.escape(alternatif)}</p>'
+        if alternatif
+        else ""
+    )
+    _render_html(
+        f"""
+        <div class="spec-card">
+            <div class="spec-top">
+                <div class="spec-avatar">{DOCTOR_SVG}</div>
+                <div>
+                    <span class="spec-kicker">Langkah Lanjutan &bull; Dokter Spesialis</span>
+                    <div class="spec-name">{html.escape(spesialis)}</div>
+                </div>
+            </div>
+            <p class="spec-reason">{html.escape(alasan)}</p>
+            {alt_html}
+        </div>
+        """
+    )
+    if maps_url:
+        st.link_button("Cari Dokter Spesialis Terdekat (Google Maps)", maps_url, width="stretch")
 
 
 def wa_card(nama_dokter: str, url: str, catatan: str = ""):

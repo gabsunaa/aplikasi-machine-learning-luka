@@ -102,6 +102,16 @@ def _panduan_fakta(guidance, fakta_ids):
             ui.referral_card(g["rujuk"])
 
 
+def _kartu_spesialis(label: str, ruam: bool = False):
+    info = konsultasi.rekomendasi_spesialis(label, ruam=ruam)
+    ui.specialist_card(
+        info["spesialis"],
+        info["alasan"],
+        info.get("alternatif", ""),
+        konsultasi.buat_url_maps(info.get("cari", info["spesialis"])),
+    )
+
+
 def _hasil_ruam(res, guidance, sig, fakta_ids=(), wa=None):
     kelas = guidance["kelas"]
     nama = lambda lab: kelas.get(lab, {}).get("nama", lab)
@@ -131,6 +141,9 @@ def _hasil_ruam(res, guidance, sig, fakta_ids=(), wa=None):
             continue
         with st.expander(f"{k}. Penjelasan & langkah: {g['nama']}", expanded=(k == 1 and res["yakin"])):
             _tampil_panduan(g, "Yang sebaiknya dilakukan", fakta_ids)
+
+    if res["yakin"]:
+        _kartu_spesialis(res["label"], ruam=True)
 
     if wa:
         wa()
@@ -451,5 +464,6 @@ def render(data: bytes, model, guidance: dict, modul: str = MODUL_LUKA, step_slo
     else:
         u = guidance["umum"]
         ui.guidance_card("", u["judul"], u["langkah"])
+    _kartu_spesialis(res["label"], ruam=False)
     wa()
     ui.disclaimer_box(DISCLAIMER)
