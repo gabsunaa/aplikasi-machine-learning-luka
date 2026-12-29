@@ -1,6 +1,7 @@
 streamlit>=1.50
 numpy
 pillow
-tensorflow
+ai-edge-litert; sys_platform == "linux"
+tensorflow; sys_platform != "linux"
 # Alternatif lebih ringan untuk menjalankan model .tflite: ganti baris tensorflow dengan ai-edge-litert
 # (logic.py otomatis memakainya bila terpasang; tidak semua sistem operasi didukung).
